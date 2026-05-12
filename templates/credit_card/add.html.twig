@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'credit_card.add_new_card'|trans }} - FOOT Store{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="{{ path('app_credit_cards_index') }}" class="btn btn-outline-secondary mb-3">
+                <i class="fas fa-arrow-left"></i> {{ 'button.back'|trans }}
+            </a>
+
+            <!-- Messages Flash -->
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label == 'success' ? 'success' : (label == 'error' ? 'danger' : 'warning') }} alert-dismissible fade show mb-3" role="alert">
+                        <i class="fas fa-{{ label == 'success' ? 'check-circle' : (label == 'error' ? 'exclamation-circle' : 'exclamation-triangle') }}"></i>
+                        {{ message|trans }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            <!-- Live Component pour le formulaire de carte bancaire -->
+            {{ component('credit_card_form') }}
+        </div>
+    </div>
+</div>
+{% endblock %}

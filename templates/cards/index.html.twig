@@ -1,0 +1,294 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Mes cartes bancaires - FOOT STORE{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .cards-shell {
+            background: linear-gradient(180deg, #f8fbff 0%, #f4f6fb 100%);
+            border-radius: 24px;
+            box-shadow: 0 18px 45px rgba(29, 53, 87, 0.12);
+            overflow: hidden;
+        }
+
+        .cards-shell-header {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+            color: #fff;
+            padding: 22px 28px;
+        }
+
+        .cards-shell-title {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+
+        .cards-shell-subtitle {
+            margin: 8px 0 0;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 0.98rem;
+        }
+
+        .cards-shell-body {
+            padding: 28px;
+        }
+
+        .btn-add-card {
+            border-radius: 999px;
+            padding: 11px 18px;
+            font-weight: 700;
+            border: none;
+            color: #16324f;
+        }
+
+        .saved-card-item {
+            background: #fff;
+            border: 1px solid rgba(74, 144, 226, 0.12);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 10px 28px rgba(27, 44, 70, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .bank-card-visual {
+            min-height: 235px;
+            border-radius: 24px;
+            padding: 28px;
+            color: #fff;
+            background:
+                radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 26%),
+                linear-gradient(135deg, #284b8f 0%, #4f73d9 48%, #7a57c8 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bank-card-visual::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            bottom: -45px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .bank-card-chip {
+            width: 52px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.18));
+            margin-bottom: 34px;
+        }
+
+        .bank-card-label {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.78);
+            margin-bottom: 8px;
+        }
+
+        .bank-card-number {
+            font-size: clamp(1.3rem, 2vw, 1.8rem);
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bank-card-footer {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .default-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .card-actions-panel {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+            border: 1px solid rgba(46, 92, 138, 0.12);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .card-actions-title {
+            margin: 0;
+            color: #1f3650;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .card-actions-text {
+            margin: 0;
+            color: #607086;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .btn-card-action {
+            width: 100%;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-weight: 700;
+            box-shadow: none;
+        }
+
+        .btn-set-default {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+            border: none;
+        }
+
+        .btn-delete-card {
+            background: #fff5f6;
+            color: #c83d4d;
+            border: 1px solid #f0c4ca;
+        }
+
+        .btn-delete-card:hover {
+            background: #ffe8eb;
+            color: #b43041;
+            border-color: #e8a9b2;
+        }
+
+        .cards-empty {
+            border-radius: 22px;
+            border: 1px dashed rgba(74, 144, 226, 0.32);
+            background: linear-gradient(180deg, #fbfdff 0%, #f4f8fd 100%);
+        }
+
+        @media (max-width: 991px) {
+            .cards-shell-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans }}</a></li>
+            <li class="breadcrumb-item active">{{ 'profile.title'|trans }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            {% set current_page = 'cards' %}
+            {% include 'components/profile_sidebar.html.twig' %}
+        </div>
+
+        <div class="col-md-9">
+            <section class="cards-shell">
+                <div class="cards-shell-header d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                    <div>
+                        <h1 class="cards-shell-title"><i class="fas fa-credit-card me-2"></i>Mes cartes bancaires</h1>
+                        <p class="cards-shell-subtitle">Gerez vos moyens de paiement en un coup d'oeil.</p>
+                    </div>
+                    <a href="{{ path('app_cards_add') }}" class="btn btn-light btn-add-card">
+                        <i class="fas fa-plus me-1"></i>Ajouter
+                    </a>
+                </div>
+
+                <div class="cards-shell-body">
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label == 'success' ? 'success' : 'danger' }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {% if cards|length > 0 %}
+                        {% for card in cards %}
+                            <article class="saved-card-item">
+                                <div class="row g-4 align-items-stretch">
+                                    <div class="col-lg-7">
+                                        <div class="bank-card-visual">
+                                            <div class="bank-card-chip"></div>
+                                            <div class="bank-card-label">{{ 'card.card_number'|trans }}</div>
+                                            <div class="bank-card-number">•••• •••• •••• {{ card.number|slice(-4) }}</div>
+
+                                            <div class="bank-card-footer">
+                                                <div>
+                                                    <div class="bank-card-label">{{ 'card.valid_thru'|trans }}</div>
+                                                    <div class="fs-4 fw-bold">{{ card.expirationDate }}</div>
+                                                </div>
+                                                {% if card.isDefault %}
+                                                    <span class="default-pill">
+                                                        <i class="fas fa-check-circle"></i>{{ 'card.default'|trans }}
+                                                    </span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-5">
+                                        <div class="card-actions-panel">
+                                            <h2 class="card-actions-title">Actions rapides</h2>
+                                            <p class="card-actions-text">Definissez cette carte par defaut ou retirez-la de votre compte si vous ne l'utilisez plus.</p>
+
+                                            {% if not card.isDefault %}
+                                                <form method="POST" action="{{ path('app_cards_set_default', {id: card.id}) }}">
+                                                    <button type="submit" class="btn btn-primary btn-card-action btn-set-default">
+                                                        <i class="fas fa-star me-2"></i>{{ 'card.set_default'|trans }}
+                                                    </button>
+                                                </form>
+                                            {% endif %}
+
+                                            <form method="POST" action="{{ path('app_cards_delete', {id: card.id}) }}" onsubmit="return confirm('Etes-vous sur de vouloir supprimer cette carte ?');">
+                                                <button type="submit" class="btn btn-card-action btn-delete-card">
+                                                    <i class="fas fa-trash me-2"></i>Supprimer la carte
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    {% else %}
+                        <div class="alert alert-info text-center py-5 cards-empty">
+                            <i class="fas fa-inbox fa-3x mb-3 d-block"></i>
+                            <h4>{{ 'card.no_cards'|trans }}</h4>
+                            <p class="mb-3">{{ 'card.add_first_card'|trans }}</p>
+                            <a href="{{ path('app_cards_add') }}" class="btn btn-primary">
+                                <i class="fas fa-plus me-1"></i>Ajouter une carte
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

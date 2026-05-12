@@ -1,0 +1,21 @@
+<!-- Sidebar Menu for Profile Pages -->
+<div class="list-group">
+    <a href="{{ path('app_profile') }}" class="list-group-item list-group-item-action {% if current_page == 'profile' %}active{% endif %}">
+        <i class="fas fa-user"></i> {{ 'navigation.my_profile'|trans }}
+    </a>
+    <a href="{{ path('app_profile_edit') }}" class="list-group-item list-group-item-action {% if current_page == 'edit' %}active{% endif %}">
+        <i class="fas fa-edit"></i> {{ 'navigation.edit_info'|trans }}
+    </a>
+    <a href="{{ path('app_change_password') }}" class="list-group-item list-group-item-action {% if current_page == 'password' %}active{% endif %}">
+        <i class="fas fa-lock"></i> {{ 'navigation.change_password'|trans }}
+    </a>
+    <a href="{{ path('app_address_index') }}" class="list-group-item list-group-item-action {% if current_page == 'addresses' %}active{% endif %}">
+        <i class="fas fa-map-marker-alt"></i> {{ 'navigation.my_addresses'|trans }}
+    </a>
+    <a href="{{ path('app_orders_index') }}" class="list-group-item list-group-item-action {% if current_page == 'orders' %}active{% endif %}">
+        <i class="fas fa-boxes"></i> {{ 'navigation.my_orders'|trans }}
+    </a>
+    <a href="{{ path('app_credit_cards_index') }}" class="list-group-item list-group-item-action {% if current_page == 'cards' %}active{% endif %}">
+        <i class="fas fa-credit-card"></i> {{ 'navigation.my_cards'|trans }}
+    </a>
+</div>

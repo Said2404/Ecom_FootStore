@@ -1,0 +1,137 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'order.title'|trans }} - FOOT Store{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans }}</a></li>
+            <li class="breadcrumb-item active">{{ 'navigation.my_account'|trans }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Sidebar Menu -->
+        <div class="col-md-3">
+            {% set current_page = 'orders' %}
+            {% include 'components/profile_sidebar.html.twig' %}
+        </div>
+
+        <!-- Orders Content -->
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-shopping-bag"></i> {{ 'order.title'|trans }}</h5>
+                </div>
+                <div class="card-body">
+                    {% if orders|length > 0 %}
+                        <div class="row">
+                            {% for order in orders %}
+                                <div class="col-lg-12 mb-4">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="card-title">{{ order.reference }}</h5>
+                                                    <p class="text-muted small">{{ order.createdAt|date('d/m/Y H:i') }}</p>
+                                                </div>
+                                                {% set statusColor = 'secondary' %}
+                                                {% set statusLabel = 'Statut inconnu' %}
+                                                {% if order.status.value == 'pending' %}
+                                                    {% set statusColor = 'warning' %}
+                                                    {% set statusLabel = 'order.pending'|trans %}
+                                                {% elseif order.status.value == 'pre_order' %}
+                                                    {% set statusColor = 'info' %}
+                                                    {% set statusLabel = 'order.pre_order'|trans %}
+                                                {% elseif order.status.value == 'preparing' %}
+                                                    {% set statusColor = 'info' %}
+                                                    {% set statusLabel = 'order.preparing'|trans %}
+                                                {% elseif order.status.value == 'shipped' %}
+                                                    {% set statusColor = 'primary' %}
+                                                    {% set statusLabel = 'order.shipped'|trans %}
+                                                {% elseif order.status.value == 'delivered' %}
+                                                    {% set statusColor = 'success' %}
+                                                    {% set statusLabel = 'order.delivered'|trans %}
+                                                {% elseif order.status.value == 'cancelled' %}
+                                                    {% set statusColor = 'danger' %}
+                                                    {% set statusLabel = 'order.cancelled'|trans %}
+                                                {% endif %}
+                                                <span class="badge bg-{{ statusColor }}">{{ statusLabel }}</span>
+                                            </div>
+
+                                            <!-- Produits -->
+                                            <div class="mb-3">
+                                                <p class="text-muted small mb-2"><strong>{{ order.orderItems|length }} {{ 'order.quantity_articles'|trans }}</strong></p>
+                                                {% for item in order.orderItems %}
+                                                    <div class="d-flex align-items-center gap-2 mb-2 p-2 bg-light rounded">
+                                                        {% if item.product and item.product.images|length > 0 %}
+                                                            <img src="{{ item.product.images[0].url }}" alt="{{ item.product|localizedName }}" class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
+                                                        {% else %}
+                                                            <div class="bg-white rounded d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                                                <i class="fas fa-image text-muted"></i>
+                                                            </div>
+                                                        {% endif %}
+                                                        <div class="flex-grow-1" style="min-width: 0;">
+                                                            <small class="d-block text-truncate"><strong>{{ item.product ? item.product|localizedName : 'order.unavailable_product'|trans }}</strong></small>
+                                                            <small class="text-muted d-block">x{{ item.quantity }}</small>
+                                                            {% if item.size %}
+                                                                <small class="text-muted d-block">{{ 'product.size'|trans }}: <strong>{{ item.size }}</strong></small>
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+
+                                            <!-- Total et bouton -->
+                                            <div class="border-top pt-3 mt-3 d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <p class="text-muted mb-0 small">{{ 'order.amount'|trans }}</p>
+                                                    <h5 class="mb-0">{{ (order.totalAmount ?? (order.orderItems|reduce((sum, item) => sum + (item.productPrice * item.quantity), 0)))|number_format(2, ',', ' ') }} €</h5>
+                                                </div>
+                                                <a href="{{ path('app_orders_show', {id: order.id}) }}" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-eye"></i> {{ 'order.details'|trans }}
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> 
+                            {{ 'order.no_orders'|trans }}
+                            <a href="{{ path('app_catalog') }}">{{ 'cart.continue_shopping'|trans }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .product-thumbnail {
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .product-thumbnail:hover {
+        transform: scale(1.05);
+    }
+
+    .product-thumbnail img {
+        border: 1px solid #e0e0e0;
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        box-shadow: 0 0.5rem 1rem rgba(74, 144, 226, 0.15) !important;
+    }
+</style>
+{% endblock %}

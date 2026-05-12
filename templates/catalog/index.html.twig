@@ -1,0 +1,361 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'navigation.catalog'|trans }} - FOOT STORE{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* ============================================
+           CATALOG PAGE STYLES - ISOLATED & OPTIMIZED
+           ============================================ */
+
+        .catalog-hero {
+            background:
+                radial-gradient(circle at top right, rgba(255,255,255,0.16), transparent 28%),
+                linear-gradient(135deg, #4A90E2 0%, #2E5C8A 55%, #21466b 100%);
+            color: white;
+            padding: 92px 20px 88px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .catalog-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .catalog-hero::after {
+            content: '';
+            position: absolute;
+            inset: auto auto -140px -120px;
+            width: 320px;
+            height: 320px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .catalog-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 920px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .catalog-hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.6rem);
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 10px 25px rgba(12, 34, 56, 0.28);
+            margin: 0;
+            letter-spacing: -0.04em;
+            text-align: center;
+        }
+
+        .catalog-hero p {
+            max-width: 760px;
+            margin: 18px auto 0;
+            font-size: clamp(1.05rem, 2vw, 1.4rem);
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.94);
+            text-align: center;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .filter-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-section h5 {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: 2px solid #4A90E2;
+            background: white;
+            color: #4A90E2;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(74, 144, 226, 0.25);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .price-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            z-index: 5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-info {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: #4A90E2;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+            line-height: 1.4;
+            min-height: 2.8em;
+        }
+
+        .btn-detail {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .btn-detail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+            color: white;
+        }
+
+        .btn-detail:active {
+            transform: translateY(0);
+        }
+
+        .results-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .results-count {
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .no-products {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .no-products i {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .no-products h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .catalog-hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .catalog-hero p {
+                font-size: 1rem;
+            }
+
+            .catalog-hero {
+                padding: 70px 20px 64px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .product-image-wrapper {
+                height: 200px;
+            }
+
+            .product-info {
+                padding: 20px;
+            }
+
+            .product-price {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+
+<div class="catalog-hero">
+    <div class="catalog-hero-content">
+        <h1>{{ 'navigation.catalog'|trans }}</h1>
+    <p>{{ 'catalog.discover'|trans|default('Découvrez notre collection exclusive de matériel de football') }}</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="filter-section">
+        <h5><i class="fas fa-filter"></i> {{ 'catalog.filter_by_category'|trans }}</h5>
+        <a href="{{ path('app_catalog') }}" class="filter-btn {% if not selectedCategory %}active{% endif %}">
+            {{ 'catalog.all_products'|trans }}
+        </a>
+        {% for category in categories %}
+            <a href="{{ path('app_catalog', {'category': category.id}) }}" class="filter-btn {% if selectedCategory and selectedCategory.id == category.id %}active{% endif %}">
+                {{ translate_category(category.name) }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if products %}
+        <div class="results-info">
+            <i class="fas fa-box"></i>
+            <span><span class="results-count">{{ products|length }}</span> {{ 'common.products'|trans }}</span>
+        </div>
+
+        <div class="products-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        {% if product.images|length > 0 %}
+                            <img src="{{ product.images[0].url }}" alt="{{ product|localizedName }}" loading="lazy">
+                        {% else %}
+                            <div style="font-size: 3rem; color: #ccc;"><i class="fas fa-image"></i></div>
+                        {% endif %}
+                        <div class="price-badge">{{ product.price|number_format(2, ',', ' ') }} €</div>
+                    </div>
+
+                    <div class="product-info">
+                        <div class="product-category">{{ translate_category(product.category.name) }}</div>
+                        <h3 class="product-name">{{ product|localizedName }}</h3>
+                        
+                        <div class="product-footer" style="margin-top: auto;">
+                            <a href="{{ path('app_product_detail', {'id': product.id}) }}" class="btn-detail">
+                                {{ 'common.view'|trans }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h3>{{ 'catalog.no_products'|trans }}</h3>
+            <p>{{ 'catalog.try_other_filters'|trans }}</p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

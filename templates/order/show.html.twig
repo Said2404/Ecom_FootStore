@@ -1,0 +1,156 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'order.title_order'|trans }} {{ order.reference }} - FOOT Store{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <a href="{{ path('app_orders_index') }}" class="btn btn-outline-secondary mb-3">
+                <i class="fas fa-arrow-left"></i> {{ 'button.back'|trans }}
+            </a>
+            <h1 class="mb-3">
+                <i class="fas fa-receipt"></i> {{ 'order.title_order'|trans }} {{ order.reference }}
+            </h2>
+            <small class="text-muted">{{ order.createdAt|date('d/m/Y H:i') }}</small>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Statut -->
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">{{ 'order.status'|trans }}</h5>
+                    <div class="progress mb-3" style="height: 30px;">
+                        {% set statusPercent = 0 %}
+                        {% if order.status.value == 'pending' %}
+                            {% set statusPercent = 25 %}
+                        {% elseif order.status.value == 'confirmed' %}
+                            {% set statusPercent = 50 %}
+                        {% elseif order.status.value == 'shipped' %}
+                            {% set statusPercent = 75 %}
+                        {% elseif order.status.value == 'delivered' %}
+                            {% set statusPercent = 100 %}
+                        {% endif %}
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: {{ statusPercent }}%" aria-valuenow="{{ statusPercent }}" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    
+                    <div class="row text-center">
+                        <div class="col-3">
+                            <div class="{% if order.status.value in ['pending', 'confirmed', 'shipped', 'delivered'] %}text-primary{% else %}text-muted{% endif %}">
+                                <i class="fas fa-shopping-bag fa-2x mb-2"></i>
+                                <p class="small">{{ 'order.pending'|trans }}</p>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="{% if order.status.value in ['confirmed', 'shipped', 'delivered'] %}text-primary{% else %}text-muted{% endif %}">
+                                <i class="fas fa-check-circle fa-2x mb-2"></i>
+                                <p class="small">{{ 'order.confirmed_status'|trans }}</p>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="{% if order.status.value in ['shipped', 'delivered'] %}text-primary{% else %}text-muted{% endif %}">
+                                <i class="fas fa-truck fa-2x mb-2"></i>
+                                <p class="small">{{ 'order.shipped_status'|trans }}</p>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="{% if order.status.value == 'delivered' %}text-primary{% else %}text-muted{% endif %}">
+                                <i class="fas fa-home fa-2x mb-2"></i>
+                                <p class="small">{{ 'order.delivered_status'|trans }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Articles -->
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">{{ 'order.items'|trans }}</h5>
+                    {% for item in order.orderItems %}
+                        <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                            {% if item.product and item.product.images|length > 0 %}
+                                <img src="{{ item.product.images[0].url }}" 
+                                     alt="{{ item.product|localizedName }}" 
+                                     class="me-3 rounded" 
+                                     style="width: 80px; height: 80px; object-fit: cover;">
+                            {% else %}
+                                <div class="me-3 rounded bg-light d-flex align-items-center justify-content-center" 
+                                     style="width: 80px; height: 80px;">
+                                    <i class="fas fa-image text-muted"></i>
+                                </div>
+                            {% endif %}
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ item.product ? item.product|localizedName : ('order.unavailable_product'|trans) }}</h6>
+                                <small class="text-muted">{{ 'ui.quantity'|trans }}: {{ item.quantity }}</small>
+                                {% if item.size %}
+                                    <br>
+                                    <small class="text-muted">{{ 'product.size'|trans }}: <strong>{{ item.size }}</strong></small>
+                                {% endif %}
+                            </div>
+                            <div class="text-end">
+                                <strong>{{ (item.productPrice * item.quantity)|number_format(2, ',', ' ') }} €</strong>
+                                <br>
+                                <small class="text-muted">{{ item.productPrice|number_format(2, ',', ' ') }} € x {{ item.quantity }}</small>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Adresse de livraison -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="fas fa-map-marker-alt"></i> Adresse de livraison
+                    </h5>
+                    {% if order.address %}
+                        <p class="mb-1">
+                            <strong>{{ order.address.street }}</strong><br>
+                            {{ order.address.postalCode }} {{ order.address.city }}<br>
+                            {{ order.address.country }}
+                        </p>
+                    {% else %}
+                        <p class="text-muted">{{ 'order.address_not_available'|trans }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Résumé à droite -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">{{ 'order.summary'|trans }}</h5>
+                    
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>{{ 'order.subtotal'|trans }}:</span>
+                        <span>{{ (order.orderItems|reduce((sum, item) => sum + (item.productPrice * item.quantity), 0))|number_format(2, ',', ' ') }} €</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>{{ 'order.shipping_cost'|trans }}:</span>
+                        <span class="text-success">{{ 'form.free'|trans }}</span>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between mb-4">
+                        <strong>{{ 'order.total'|trans }}:</strong>
+                        <strong class="text-primary fs-5">
+                            {{ (order.orderItems|reduce((sum, item) => sum + (item.productPrice * item.quantity), 0))|number_format(2, ',', ' ') }} €
+                        </strong>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="{{ path('app_catalog') }}" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i> {{ 'message.continue_shopping'|trans }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

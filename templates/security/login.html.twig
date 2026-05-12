@@ -1,0 +1,49 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Connexion - FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h1 class="card-title text-center mb-4">{{ 'login.title'|trans }}</h1>
+
+                    {% if error %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{{ path('app_login') }}" class="needs-validation">
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">{{ 'form.email'|trans }}</label>
+                            <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" required autofocus>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">{{ 'form.password'|trans }}</label>
+                            <input type="password" name="password" id="inputPassword" class="form-control" required>
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        <button class="w-100 btn btn-lg btn-primary" type="submit">
+                            {{ 'login.submit'|trans }}
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <p class="text-center">
+                        {{ 'login.no_account'|trans }}
+                        <a href="{{ path('app_register') }}" class="text-decoration-none">{{ 'login.register_here'|trans }}</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

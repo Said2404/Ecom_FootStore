@@ -1,0 +1,74 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'address.title'|trans }} - FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans }}</a></li>
+            <li class="breadcrumb-item active">{{ 'navigation.my_account'|trans }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Sidebar Menu -->
+        <div class="col-md-3">
+            {% set current_page = 'addresses' %}
+            {% include 'components/profile_sidebar.html.twig' %}
+        </div>
+
+        <!-- Addresses Content -->
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fas fa-map-marker-alt"></i> {{ 'address.title'|trans }}</h4>
+                    <a href="{{ path('app_address_add') }}" class="btn btn-light btn-sm">
+                        <i class="fas fa-plus"></i> {{ 'button.add'|trans }}
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if addresses|length > 0 %}
+                        <div class="row g-4">
+                            {% for address in addresses %}
+                                <div class="col-md-6">
+                                    <div class="card h-100 shadow-sm">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-3">
+                                                {{ address.street }}
+                                            </h5>
+                                            <p class="card-text">
+                                                <strong>{{ address.postalCode }}</strong> {{ address.city }}<br>
+                                                {{ address.country }}
+                                            </p>
+                                        </div>
+                                        <div class="card-footer bg-light">
+                                            <a href="{{ path('app_address_edit', {id: address.id}) }}" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-edit"></i> {{ 'button.edit'|trans }}
+                                            </a>
+                                            <form method="POST" action="{{ path('app_address_delete', {id: address.id}) }}" class="d-inline" onsubmit="return confirm('{{ 'form.confirm_delete'|trans|default('Êtes-vous sûr ?') }}')">
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="fas fa-trash"></i> {{ 'button.delete'|trans }}
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info text-center py-5">
+                            <i class="fas fa-inbox fa-3x mb-3 d-block"></i>
+                            <h4>{{ 'form.no_address'|trans|default('Aucune adresse enregistrée') }}</h4>
+                            <p class="mb-3">{{ 'address.add_new_address'|trans }}</p>
+                            <a href="{{ path('app_address_add') }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> {{ 'address.add_address'|trans }}
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'profile.title'|trans }} - FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans }}</a></li>
+            <li class="breadcrumb-item active">{{ 'profile.title'|trans }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Sidebar Menu -->
+        <div class="col-md-3">
+            {% set current_page = 'profile' %}
+            {% include 'components/profile_sidebar.html.twig' %}
+        </div>
+
+        <!-- Profile Content -->
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-user"></i> {{ 'profile.my_profile'|trans }}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">{{ 'profile.first_name'|trans }}</h6>
+                            <p class="fs-5">{{ user.firstName }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">{{ 'profile.last_name'|trans }}</h6>
+                            <p class="fs-5">{{ user.lastName }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">{{ 'profile.email'|trans }}</h6>
+                            <p class="fs-5">{{ user.email }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">{{ 'profile.created_at'|trans }}</h6>
+                            <p class="fs-5">{{ user.createdAt|date('d/m/Y') }}</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex gap-2">
+                        <a href="{{ path('app_profile_edit') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-edit"></i> {{ 'button.edit_profile'|trans }}
+                        </a>
+                        <a href="{{ path('app_change_password') }}" class="btn btn-warning btn-lg">
+                            <i class="fas fa-lock"></i> {{ 'button.change_password'|trans }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

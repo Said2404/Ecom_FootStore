@@ -1,0 +1,505 @@
+app:
+  title: FOOT STORE
+
+navigation:
+  home: Accueil
+  catalog: Catalogue
+  cart: Panier
+  account: Mon compte
+  admin: Administration
+  login: Connexion
+  logout: Déconnexion
+  register: Inscription
+  my_account: Mon compte
+  my_addresses: Mes adresses
+  my_cards: Mes cartes
+  my_orders: Mes commandes
+  dashboard: Tableau de bord
+  search: Rechercher un produit
+  my_profile: Mon Profil
+  edit_info: Modifier mes infos
+  change_password: Changer mot de passe
+
+breadcrumb:
+  home: Accueil
+
+home:
+  welcome: "Bienvenue sur la meilleure boutique en ligne de matériel de football !"
+  description: "Retrouvez tous vos équipements de football préférés : chaussures, maillots, accessoires et bien plus encore."
+  featured_products: "Produits en vedette"
+  top_products: "Top Produits"
+  fast_shipping: "Livraison Rapide et Sécurisée"
+  shipping_info: "Vos équipements arrivent rapidement et en parfait état"
+  secure_payment: "Paiement sécurisé"
+  payment_info: "Vos données sont protégées et chiffrées"
+  free_returns: "Retours gratuits"
+  returns_info: "30 jours pour changer d'avis"
+
+footer:
+  copyright: "© 2025 FOOT STORE. Tous droits réservés."
+  contact: Contact
+  legal: Mentions légales
+  privacy: Politique de confidentialité
+
+product:
+  name: Nom
+  price: Prix
+  description: Description
+  description_fr: "Description (FR)"
+  description_en: "Description (EN)"
+  stock: Stock
+  status: Statut
+  status_available: Disponible
+  status_out_of_stock: En rupture
+  status_pre_order: Précommande
+  category: Catégorie
+  size: Taille
+  select_size: "-- Sélectionner une taille --"
+  select_available_sizes: "Sélectionnez les tailles disponibles pour ce produit"
+  shoe_size: "chaussure"
+  available: Disponible
+  unavailable: Indisponible
+  out_of_stock: En rupture
+  in_stock: En stock
+  pre_order: Précommande
+  add_to_cart: Ajouter au panier
+  view_details: Voir les détails
+  edit: Modifier
+  delete: Supprimer
+  choose_category: "-- Sélectionner une catégorie --"
+  select_category: "Choisir une catégorie..."
+  no_products: Aucun produit trouvé
+  no_users: Aucun utilisateur trouvé
+  no_orders: Aucune commande trouvée
+  confirm_delete_product: "Êtes-vous sûr de vouloir supprimer ce produit ?"
+  confirm_delete_user: "Êtes-vous sûr de vouloir supprimer cet utilisateur ?"
+  reviews: avis
+  similar_products: Produits similaires
+  sku: "N° d'article"
+  free_shipping: "Livraison offerte"
+  free_shipping_desc: "Nous prenons soin de vos commandes dès la livraison"
+  easy_return: "Retour facile"
+  easy_return_desc: "Retours gratuits sous 30 jours"
+  secure_payment: "Paiement sécurisé"
+  secure_payment_desc: "Vos données sont protégées et chiffrées"
+  please_select_size: "Veuillez sélectionner une taille"
+  pre_order_notice: "Produit en précommande"
+  pre_order_desc: "Ce produit sera expédié dès sa disponibilité. Vous pouvez réserver votre exemplaire dès maintenant."
+
+common:
+  filter: Filtrer par catégorie
+  all: Tous les produits
+  products: produits
+  stock: en stock
+  view: Voir détails
+  add_to_cart: Ajouter au panier
+  unavailable: Rupture
+  security: Sécurité
+
+catalog:
+  discover: "Découvrez notre collection exclusive de matériel de football"
+  filter_by_category: "Filtrer par catégorie"
+  all_products: "Tous les produits"
+  no_products: "Aucun produit trouvé"
+  try_other_filters: "Essayez d'autres filtres"
+
+catalogue:
+  title: Catalogue
+  subtitle: Découvrez notre sélection complète de matériel de football
+
+category:
+  shoes_football: Chaussures de foot
+  jerseys: Maillots
+  protections: Protections
+  balls: Ballons
+
+cart:
+  title: Mon panier
+  empty: Votre panier est vide
+  total: Total
+  checkout: Valider la commande
+  remove: Retirer
+  confirm_remove: "Êtes-vous sûr de vouloir supprimer ce produit ?"
+  quantity: Quantité
+  update: Mettre à jour
+  continue_shopping: Continuer les achats
+
+order:
+  title: Mes commandes
+  title_order: Commande
+  reference: Référence
+  date: Date
+  status: Statut
+  total: Total
+  details: Détails
+  pending: En attente
+  pre_order: En précommande
+  confirmed: Confirmée
+  preparing: En préparation
+  shipped: Expédiée
+  delivered: Livrée
+  cancelled: Annulée
+  items: Articles commandés
+  amount: Montant total
+  unavailable_product: Article indisponible
+  quantity_articles: article(s)
+  address_not_available: Adresse non disponible
+  shipping_cost: Frais de port
+  no_orders: "Vous n'avez aucune commande pour le moment."
+  confirmed_status: Confirmée
+  shipped_status: Expédiée
+  delivered_status: Livrée
+  summary: Résumé
+  subtotal: Sous-total
+  total_order: "Total de la commande"
+  customer_info: "Informations client"
+  delivery_address: "Adresse de livraison"
+  order_date: "Date de commande"
+  no_address: "Aucune adresse"
+  order_summary: "Récapitulatif de la commande"
+  client: "Client"
+
+admin:
+  dashboard: Tableau de bord
+  panel: Panneau administrateur
+  overview: Aperçu de votre boutique
+  users: Utilisateurs
+  products: Produits
+  orders: Commandes
+  categories: Catégories
+  statistics: Statistiques
+  total_products: Nombre total de produits
+  total_users: Utilisateurs totaux
+  total_orders: Commandes totales
+  latest_orders: 5 dernières commandes
+  availability_ratio: Ratio de disponibilité
+  availability: Disponibilité des produits
+  total_sales: Montant total des ventes
+  by_category: Produits par catégorie
+  sales_6months: Revenus (6 derniers mois)
+  add_product: Ajouter un produit
+  edit_product: Modifier le produit
+  delete_product: Supprimer un produit
+  add_user: Ajouter un utilisateur
+  edit_user: Modifier l'utilisateur
+  delete_user: Supprimer un utilisateur
+  client: Client
+  articles: "article(s)"
+  back: Retour
+  cancel: Annuler
+  save: Enregistrer
+  edit: Modifier
+  delete: Supprimer
+  view: Voir
+  view_all: Voir toutes
+  no_orders: Aucune commande pour l'instant
+  create: Créer
+  id: ID
+  roles: Rôles
+  actions: Actions
+  confirm_delete: "Êtes-vous sûr de vouloir supprimer ?"
+  multiple_images: Vous pouvez sélectionner plusieurs images
+  add_image_url: Ajouter via URL
+  add_image_url_button: "Ajouter une URL"
+  refresh: Rafraîchir
+  user_management: Gestion des utilisateurs
+  product_management: Gestion des produits
+  select_category: "-- Sélectionner une catégorie --"
+  select_status: "-- Sélectionner un statut --"
+  remove_image: Supprimer
+  order_management: Gestion des commandes
+  order_details: Détails de la commande
+  edit_order_status: "Modifier le statut de la commande #"
+  modify_status: Modifier
+  refreshing: Rafraîchissement en cours...
+  refresh_error: Erreur lors du rafraîchissement
+  image_management: Gestion des images
+  available_sizes: Tailles disponibles
+  select_sizes_text: Sélectionnez les tailles disponibles pour ce produit
+  no_sizes_available: Aucune taille disponible. Veuillez en créer d'abord.
+  role_user_required: "ROLE_USER (obligatoire)"
+  role_admin_optional: "ROLE_ADMIN (administrateur)"
+
+form:
+  first_name: Prénom
+  last_name: Nom
+  email: Email
+  password: Mot de passe
+  password_confirm: Confirmation du mot de passe
+  street: Rue
+  postal_code: Code postal
+  city: Ville
+  country: Pays
+  submit: Envoyer
+  cancel: Annuler
+  save: Enregistrer
+  firstName: Prénom
+  lastName: Nom
+  confirm_delete: Êtes-vous sûr ?
+  non_editable: non modifiable
+  shipping: Livraison
+  add_product: Ajouter un produit
+  product_name: Nom du produit
+  category: Catégorie
+  choose_category: "Choisir une catégorie..."
+  price_eur: "Prix (€)"
+  total_stock: Stock total
+  status: Statut
+  available: Disponible
+  out_of_stock: En rupture
+  pre_order: Précommande
+  status_available: Disponible
+  status_out_of_stock: En rupture
+  status_pre_order: Précommande
+  description: Description
+  stock: "Stock total"
+  no_sizes: "Aucune taille disponible. Veuillez en créer d'abord."
+  deprecated_field: "Champ dépréciée (utilisé pour la rétro-compatibilité)"
+  image_management: Gestion des images
+  upload_images: "Charger les images"
+  select_files: "Sélect. fichiers"
+  no_file_chosen: Aucun fichier choisi
+  file_selected: "fichier(s) sélectionné(s)"
+  multiple_images: Vous pouvez sélectionner plusieurs images
+  or_add_via_url: Ou ajouter via URL
+  add_url: "Ajouter une URL"
+  delete_image: Supprimer
+  available_sizes: Tailles disponibles
+  select_sizes: Sélectionnez les tailles disponibles pour ce produit
+  clothing: "(vêtement)"
+  shoe: "(chaussure)"
+  xs: "XS"
+  s: "S"
+  m: "M"
+  l: "L"
+  xl: "XL"
+  xxl: "XXL"
+  size_36: "36"
+  size_37: "37"
+  size_38: "38"
+  size_39: "39"
+  size_40: "40"
+  size_41: "41"
+  size_42: "42"
+  size_43: "43"
+  size_44: "44"
+  size_45: "45"
+  free: Gratuite
+  default: Par défaut
+  no_address: Aucune adresse enregistrée
+  no_card: Aucune carte bancaire enregistrée
+  current_password: Mot de passe actuel
+  enter_current_password: Entrez votre mot de passe actuel pour confirmer votre identite
+  new_password: Nouveau mot de passe
+  confirm_password: Confirmer le nouveau mot de passe
+  secure_payment_info: Vos informations de paiement sont stockées de manière sécurisée.
+  expiry_month: Mois d'expiration
+  expiry_year: Année d'expiration
+  unit: unité
+  status_required: Le statut est requis
+
+login:
+  title: Connexion
+  submit: Se connecter
+  no_account: Pas encore de compte ?
+  register_here: Inscrivez-vous ici
+
+register:
+  title: Créer un compte
+  submit: S'inscrire
+  already_account: Vous avez déjà un compte ?
+  login_here: Connectez-vous ici
+  email_help: Entrez votre adresse email
+  password_help: Minimum 6 caractères
+
+validation:
+  not_blank: Ce champ ne peut pas être vide
+  invalid_email: Email invalide
+  short_password: Le mot de passe doit contenir au moins 8 caractères
+  password_mismatch: Les mots de passe ne correspondent pas
+  required_field: Champ obligatoire
+  password_min_length: Le mot de passe doit contenir au moins 8 caractères
+  min_8_chars: Au moins 8 caractères
+  password_match: Doit correspondre au nouveau mot de passe
+
+security:
+  login: Connexion
+  logout: Déconnexion
+  register: S'inscrire
+  forgotten_password: Mot de passe oublié
+  remember_me: Se souvenir de moi
+
+categories:
+  shoes: "Chaussures de foot"
+  jerseys: "Maillots"
+  accessories: "Accessoires"
+  protections: "Protections"
+  balls: "Ballons"
+
+message:
+  success: Opération réussie
+  error: Une erreur s'est produite
+  product_added: Produit ajouté au panier
+  product_removed: Produit retiré du panier
+  order_placed: Commande passée avec succès
+  order_split_notification: "Votre panier contenait des articles en précommande. Nous avons créé 2 commandes séparées : une pour les articles disponibles (expédition immédiate) et une pour les articles en précommande (expédition à la disponibilité)."
+  insufficient_stock: "Stock insuffisant pour %product%"
+  registration_success: "Inscription réussie ! Connectez-vous maintenant."
+  profile_updated: "Profil mis à jour avec succès"
+  password_changed: "Mot de passe modifié avec succès"
+  card_added: "Carte bancaire ajoutée avec succès"
+  card_modified: "Carte bancaire modifiée avec succès"
+  card_deleted: "Carte bancaire supprimée avec succès"
+  card_default: "Carte définie par défaut"
+  card_not_selected: "Veuillez sélectionner une carte bancaire"
+  card_invalid: "Carte bancaire invalide"
+  address_added: "Adresse ajoutée avec succès"
+  address_modified: "Adresse modifiée avec succès"
+  address_deleted: "Adresse supprimée avec succès"
+  address_default: "Adresse définie par défaut"
+  all_fields_required: "Tous les champs sont obligatoires"
+  email_already_used: "Cet email est déjà utilisé"
+  current_password_incorrect: "Mot de passe actuel incorrect"
+  passwords_not_match: "Les nouveaux mots de passe ne correspondent pas"
+  password_same_as_old: "Le nouveau mot de passe doit être différent de l'ancien"
+  empty_cart: "Votre panier est vide"
+  invalid_address: "Adresse invalide"
+  insufficient_stock_details: "Stock insuffisant pour \"%product%\". Disponible: %available%, Demandé: %requested%"
+  cart_error: "Erreur: %error%"
+  quantity_updated: "Quantité mise à jour"
+  cart_cleared: "Panier vidé"
+  login_required: "Vous devez être connecté pour passer commande"
+  product_not_found: "Produit non trouvé"
+  continue_shopping: "Continuer vos achats"
+  product_created: "Produit créé avec succès !"
+  product_updated: "Produit modifié avec succès !"
+  product_deleted: "Produit supprimé avec succès !"
+  product_in_use: "Ce produit ne peut pas être supprimé car il est utilisé dans une commande !"
+  product_not_available_preorder: "Ce produit est actuellement en précommande et n'est pas disponible à la commande."
+  product_out_of_stock: "Ce produit est en rupture de stock et ne peut pas être commandé."
+  user_updated: "Utilisateur modifié avec succès !"
+  user_deleted: "Utilisateur supprimé avec succès !"
+  cannot_delete_own_account: "Vous ne pouvez pas supprimer votre propre compte !"
+  order_updated: "Commande modifiée avec succès !"
+  roles_changed_reconnect: "Vos rôles ont été modifiés. Veuillez vous reconnecter pour que les changements prennent effet."
+button:
+  add: Ajouter
+  edit: Modifier
+  delete: Supprimer
+  save: Enregistrer
+  cancel: Annuler
+  back: Retour
+  submit: Envoyer
+  validate: Valider
+  add_card: Ajouter une carte
+  add_address: Ajouter une adresse
+  edit_profile: Modifier profil
+  set_default: Définir par défaut
+  change_password: Changer mot de passe
+  save_changes: Enregistrer les modifications
+  back_to_cart: Retour au panier
+  edit_card: Modifier la carte
+  add_card_full: Ajouter une carte bancaire
+  edit_address: Modifier l'adresse
+  confirm_change_pwd: Changer mon mot de passe
+  details: Détails
+  add_image_url: "Ajouter une URL"
+  remove_image: Supprimer
+  articles_commandés: Articles commandés
+  default: Par défaut
+
+profile:
+  title: Mon compte
+  my_profile: Mon Profil
+  first_name: Prénom
+  last_name: Nom
+  email: Email
+  created_at: Compte créé le
+  edit_profile: Modifier profil
+  change_pwd: Changer mot de passe
+
+credit_card:
+  title: Mes cartes bancaires
+  add_card: Ajouter une carte
+  add_new_card: Ajouter une nouvelle carte
+  delete_card: Supprimer
+  cardholder: Titulaire
+  number: Numéro
+  expiry: Expiration
+  cvv: CVV
+  card_number: NUMÉRO DE CARTE
+  cardholder_label: TITULAIRE
+  valid_thru: VALIDE JUSQU'À
+  cardholder_placeholder: Titulaire de la carte
+
+address:
+  title: Mes adresses
+  add_address: Ajouter une adresse
+  add_new_address: Ajouter une nouvelle adresse
+  street: Rue
+  postal_code: Code postal
+  city: Ville
+  country: Pays
+  edit_address: Modifier l'adresse
+
+checkout:
+  title: Paiement
+  select_address: Sélectionner une adresse
+  select_card: Sélectionner une carte
+  no_address: Aucune adresse
+  no_card: Aucune carte
+  pay: Payer
+  articles: Articles
+  add_address: Ajouter une adresse
+  add_card: Ajouter une carte
+  add_first_address: Ajouter une adresse d'abord
+  select_address_first: Ajouter une adresse
+  select_card_or_address: Ajouter une adresse d'abord
+  please_select_address: Veuillez sélectionner une adresse
+search:
+  min_chars: "Tapez au moins 2 caractères pour voir les suggestions"
+  use_search: "Utilisez le champ de recherche ci-dessus pour trouver vos produits"
+  page_title: Recherche
+  search_placeholder: "Rechercher un produit..."
+  search_button: Rechercher
+  results_for: "Résultats pour"
+  no_results: "Aucun produit trouvé"
+  no_results_message: "Nous n'avons trouvé aucun produit correspondant à"
+  view_all_products: "Voir tous les produits"
+  enter_search_term: "Entrez un terme de recherche"
+
+card:
+  card_number: "NUMÉRO DE CARTE"
+  valid_thru: "VALIDE JUSQU'À"
+  no_cards: "Aucune carte bancaire enregistrée"
+  add_first_card: "Ajoutez votre première carte bancaire pour vos paiements"
+  set_default: "Définir par défaut"
+  set_as_default: "Définir comme carte par défaut"
+  default: "Par défaut"
+
+checkout_old:
+  no_address: "Vous n'avez pas d'adresse enregistrée"
+  shipping_fees: "Frais de livraison"
+
+ui:
+  product_name: Nom du produit
+  product_name_fr: Nom du produit (FR)
+  product_name_en: Nom du produit (EN)
+  email_cannot_edit: "L'email ne peut pas être modifié"
+  name: Nom
+  status: Statut
+  order_status: Statut de la commande
+  customer_name: Nom
+  customer_email: Email
+  first_name: Prénom
+  last_name: Nom
+  password: Mot de passe
+  confirm_password: Confirmation du mot de passe
+  size: Taille
+  choose_size: "-- Choisir une taille --"
+  category: Catégorie
+  price: "Prix (€)"
+  quantity: Quantité
+  roles: Rôles
+  stock: Stock
+  required_field: "Requis"

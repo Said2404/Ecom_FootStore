@@ -1,0 +1,85 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ product ? ('admin.edit_product'|trans) : ('admin.add_product'|trans) }} - Admin{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1>
+                {% if product %}
+                    {{ 'admin.edit_product'|trans }}
+                {% else %}
+                    {{ 'admin.add_product'|trans }}
+                {% endif %}
+            </h1>
+
+            <form method="POST" class="mt-4">
+                <div class="mb-3">
+                    <label for="name" class="form-label">{{ 'product.name'|trans }}</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ product.name ?? '' }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="price" class="form-label">{{ 'product.price'|trans }}</label>
+                    <input type="number" class="form-control" id="price" name="price" step="0.01" value="{{ product.price ?? '' }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">{{ 'product.description'|trans }}</label>
+                    <textarea class="form-control" id="description" name="description" rows="3" required>{{ product.description ?? '' }}</textarea>
+                    <small class="form-text text-muted">{{ 'form.deprecated_field'|trans }}</small>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description_fr" class="form-label">{{ 'product.description'|trans }} (FR) *</label>
+                    <textarea class="form-control" id="description_fr" name="description_fr" rows="5" required>{{ product.descriptionFr ?? '' }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description_en" class="form-label">{{ 'product.description'|trans }} (EN) *</label>
+                    <textarea class="form-control" id="description_en" name="description_en" rows="5" required>{{ product.descriptionEn ?? '' }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="stock" class="form-label">{{ 'product.stock'|trans }}</label>
+                    <input type="number" class="form-control" id="stock" name="stock" value="{{ product.stock ?? 0 }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="category" class="form-label">{{ 'product.category'|trans }}</label>
+                    <select class="form-control" id="category" name="category" required>
+                        <option value="">{{ 'admin.select_category'|trans }}</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}" {% if product and product.category.id == category.id %}selected{% endif %}>
+                                {{ translate_category(category.name) }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="status" class="form-label">{{ 'product.status'|trans }}</label>
+                    <select class="form-control" id="status" name="status" required>
+                        <option value="">{{ 'admin.select_status'|trans }}</option>
+                        {% for status in statuses %}
+                            <option value="{{ status.value }}" {% if product and product.status.value == status.value %}selected{% endif %}>
+                                {{ status.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> {{ 'form.save'|trans }}
+                    </button>
+                    <a href="{{ path('admin_product_index') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> {{ 'form.cancel'|trans }}
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

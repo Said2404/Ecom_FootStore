@@ -1,0 +1,86 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Ajouter une carte bancaire - FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans }}</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_cards_management') }}">Mes cartes</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Ajouter une carte</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <h1 class="mb-4">
+                <i class="fas fa-credit-card"></i> Ajouter une carte bancaire
+            </h1>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    {{ form_start(form) }}
+
+                    <div class="mb-4">
+                        {{ form_label(form.number) }}
+                        {{ form_widget(form.number, { attr: { class: 'form-control form-control-lg' } }) }}
+                        {% if form.number.vars.errors|length > 0 %}
+                            <div class="invalid-feedback d-block">
+                                {{ form_errors(form.number) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                {{ form_label(form.expirationDate) }}
+                                {{ form_widget(form.expirationDate, { attr: { class: 'form-control form-control-lg' } }) }}
+                                {% if form.expirationDate.vars.errors|length > 0 %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form_errors(form.expirationDate) }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                {{ form_label(form.cvv) }}
+                                {{ form_widget(form.cvv, { attr: { class: 'form-control form-control-lg' } }) }}
+                                {% if form.cvv.vars.errors|length > 0 %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form_errors(form.cvv) }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        {{ form_widget(form.isDefault, { attr: { class: 'form-check-input' } }) }}
+                        {{ form_label(form.isDefault, 'card.set_as_default'|trans, { label_attr: { class: 'form-check-label' } }) }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-check"></i> Ajouter la carte
+                    </button>
+
+                    {{ form_end(form) }}
+
+                    <a href="{{ path('app_cards_management') }}" class="btn btn-outline-secondary btn-lg w-100 mt-3">
+                        <i class="fas fa-arrow-left"></i> {{ 'button.back'|trans }}
+                    </a>
+
+                    <!-- Avertissement sécurité -->
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-shield-alt"></i> 
+                        <strong>Sécurité:</strong> Les données ne sont pas réellement traitées par un système de paiement réel.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

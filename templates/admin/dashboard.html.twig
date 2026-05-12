@@ -1,0 +1,402 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Tableau de bord - Admin FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>
+                    <i class="fas fa-chart-line"></i> {{ 'admin.dashboard'|trans }}
+                </h1>
+                <span class="badge bg-primary fs-6">
+                    <i class="fas fa-crown"></i> {{ 'admin.panel'|trans }}
+                </span>
+            </div>
+            <p class="text-muted">{{ 'admin.overview'|trans }}</p>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-4 mb-4">
+        <!-- Total Produits -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 bg-primary text-white">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="card-text mb-0 opacity-75">{{ 'admin.total_products'|trans }}</p>
+                        <h2 class="card-title mb-0" data-stat="total_products">{{ stats.total_products }}</h2>
+                    </div>
+                    <i class="fas fa-boxes fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Utilisateurs -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 bg-success text-white">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="card-text mb-0 opacity-75">{{ 'admin.total_users'|trans }}</p>
+                        <h2 class="card-title mb-0" data-stat="total_users">{{ stats.total_users }}</h2>
+                    </div>
+                    <i class="fas fa-users fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Commandes -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 bg-warning text-white">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="card-text mb-0 opacity-75">{{ 'admin.total_orders'|trans }}</p>
+                        <h2 class="card-title mb-0" data-stat="total_orders">{{ stats.total_orders }}</h2>
+                    </div>
+                    <i class="fas fa-shopping-bag fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenus -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 bg-info text-white">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="card-text mb-0 opacity-75">{{ 'order.total'|trans }}</p>
+                        <h2 class="card-title mb-0" data-stat="total_revenue">{{ "%.2f"|format(stats.total_revenue) }}€</h2>
+                    </div>
+                    <i class="fas fa-euro-sign fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                <div class="btn-group" role="group">
+                    <a href="{{ path('admin_product_index') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-box"></i> {{ 'admin.products'|trans }}
+                    </a>
+                    <a href="{{ path('admin_user_index') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-users"></i> {{ 'admin.users'|trans }}
+                    </a>
+                    <a href="{{ path('admin_order_index') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-shopping-bag"></i> {{ 'admin.orders'|trans }}
+                    </a>
+                    <a href="{{ path('admin_product_new') }}" class="btn btn-success">
+                        <i class="fas fa-plus"></i> {{ 'admin.add_product'|trans }}
+                    </a>
+                </div>
+                <button id="refreshBtn" class="btn btn-info" onclick="refreshStats()">
+                    <i class="fas fa-sync-alt"></i> {{ 'admin.refresh'|trans }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+        <!-- Disponibilité des produits -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-pie-chart"></i> {{ 'admin.availability'|trans }}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="availabilityChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produits par catégorie -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bar-chart"></i> {{ 'admin.by_category'|trans }}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Chart -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-line-chart"></i> {{ 'admin.sales_6months'|trans }}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Orders -->
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shopping-cart"></i> {{ 'admin.latest_orders'|trans }}
+                    </h5>
+                    <a href="{{ path('admin_order_index') }}" class="btn btn-sm btn-outline-primary">
+                        {{ 'admin.view_all'|trans }}
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if stats.latest_orders|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>{{ 'order.reference'|trans }}</th>
+                                        <th>{{ 'admin.client'|trans }}</th>
+                                        <th>{{ 'order.date'|trans }}</th>
+                                        <th>{{ 'order.status'|trans }}</th>
+                                        <th>{{ 'order.total'|trans }}</th>
+                                        <th>{{ 'admin.actions'|trans }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for order in stats.latest_orders %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ order.reference }}</strong>
+                                            </td>
+                                            <td>
+                                                {{ order.user.firstName }} {{ order.user.lastName }}
+                                            </td>
+                                            <td>
+                                                {{ order.createdAt|date('d/m/Y H:i') }}
+                                            </td>
+                                            <td>
+                                                {% if order.status.value == 'pending' %}
+                                                    <span class="badge bg-warning">{{ 'order.pending'|trans }}</span>
+                                                {% elseif order.status.value == 'pre_order' %}
+                                                    <span class="badge bg-secondary">{{ 'order.pre_order'|trans }}</span>
+                                                {% elseif order.status.value == 'preparing' %}
+                                                    <span class="badge bg-info">{{ 'order.preparing'|trans }}</span>
+                                                {% elseif order.status.value == 'shipped' %}
+                                                    <span class="badge bg-primary">{{ 'order.shipped'|trans }}</span>
+                                                {% elseif order.status.value == 'delivered' %}
+                                                    <span class="badge bg-success">{{ 'order.delivered'|trans }}</span>
+                                                {% elseif order.status.value == 'cancelled' %}
+                                                    <span class="badge bg-danger">{{ 'order.cancelled'|trans }}</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary">Statut inconnu</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <strong>
+                                                    {% set total = 0 %}
+                                                    {% for item in order.orderItems %}
+                                                        {% set total = total + (item.productPrice * item.quantity) %}
+                                                    {% endfor %}
+                                                    {{ "%.2f"|format(total) }}€
+                                                </strong>
+                                            </td>
+                                            <td>
+                                                <a href="{{ path('admin_order_show', {id: order.id}) }}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-eye"></i> {{ 'admin.view'|trans }}
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info text-center py-4">
+                            <i class="fas fa-inbox fs-1"></i>
+                            <p class="mt-3 mb-0">{{ 'admin.no_orders'|trans }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+
+<script>
+    let chartInstances = {};
+
+    // Fonction pour rafraîchir les statistiques
+    async function refreshStats() {
+        const btn = document.getElementById('refreshBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> {{ "admin.refreshing"|trans|default("Refreshing...") }}';
+
+        try {
+            const response = await fetch('{{ path('admin_api_stats') }}');
+            const data = await response.json();
+
+            // Mettre à jour les KPI cards
+            document.querySelectorAll('[data-stat]').forEach(el => {
+                const stat = el.dataset.stat;
+                if (data[stat] !== undefined) {
+                    if (stat === 'total_revenue') {
+                        el.textContent = data[stat].toFixed(2) + '€';
+                    } else {
+                        el.textContent = data[stat];
+                    }
+                }
+            });
+
+            // Flash animation
+            document.querySelector('[data-stat="total_products"]').closest('.card')
+                .style.animation = 'flash 0.5s';
+
+        } catch (error) {
+            console.error('Erreur lors du rafraîchissement:', error);
+            alert('{{ "admin.refresh_error"|trans|default("Refresh error") }}');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-sync-alt"></i> {{ 'admin.refresh'|trans }}';
+        }
+    }
+
+    // Auto-refresh toutes les 30 secondes (optionnel)
+    // setInterval(refreshStats, 30000);
+
+    // Disponibilité Pie Chart
+    const availabilityCtx = document.getElementById('availabilityChart');
+    if (availabilityCtx) {
+        new Chart(availabilityCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    '{{ "product.available"|trans }}',
+                    '{{ "product.out_of_stock"|trans }}',
+                    '{{ "product.pre_order"|trans }}'
+                ],
+                datasets: [{
+                    data: [{{ stats.products_available }}, {{ stats.products_out_of_stock }}, {{ stats.products_pre_order }}],
+                    backgroundColor: [
+                        '#198754',
+                        '#dc3545',
+                        '#ffc107'
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+
+    // Catégories Bar Chart
+    const categoryCtx = document.getElementById('categoryChart');
+    if (categoryCtx) {
+        new Chart(categoryCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    {% for cat in stats.products_by_category %}'{{ translate_category(cat.name) }}'{{ not loop.last ? ',' : '' }}{% endfor %}
+                ],
+                datasets: [{
+                    label: '{{ "admin.products"|trans }}',
+                    data: [
+                        {% for cat in stats.products_by_category %}{{ cat.count }}{{ not loop.last ? ',' : '' }}{% endfor %}
+                    ],
+                    backgroundColor: '#0d6efd',
+                    borderColor: '#0d6efd',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+
+    // Ventes Line Chart
+    const salesCtx = document.getElementById('salesChart');
+    if (salesCtx) {
+        new Chart(salesCtx, {
+            type: 'line',
+            data: {
+                labels: [
+                    {% for month, total in stats.sales_by_month %}'{{ month }}'{{ not loop.last ? ',' : '' }}{% endfor %}
+                ],
+                datasets: [{
+                    label: '{{ "order.total"|trans }} (€)',
+                    data: [
+                        {% for month, total in stats.sales_by_month %}{{ total }}{{ not loop.last ? ',' : '' }}{% endfor %}
+                    ],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#0d6efd',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+<style>
+    .card {
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    canvas {
+        max-height: 300px;
+    }
+</style>
+{% endblock %}

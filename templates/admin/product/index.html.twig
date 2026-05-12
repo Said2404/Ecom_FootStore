@@ -1,0 +1,127 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Gestion des produits - Admin{% endblock %}
+
+{% block body %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5">{{ 'admin.products'|trans }}</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('admin_product_new') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> {{ 'admin.add_product'|trans }}
+            </a>
+            <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> {{ 'admin.back'|trans }}
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>{{ 'product.name'|trans }}</th>
+                            <th>{{ 'product.category'|trans }}</th>
+                            <th>{{ 'product.price'|trans }}</th>
+                            <th>{{ 'product.stock'|trans }}</th>
+                            <th>{{ 'product.status'|trans }}</th>
+                            <th class="text-end">{{ 'admin.actions'|trans }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product.id }}</td>
+                            <td>
+                                <img src="{{ product.mainImageUrl }}" alt="{{ product|localizedName }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" class="me-2">
+                                {{ product|localizedName }}
+                            </td>
+                            <td>{{ translate_category(product.category.name) }}</td>
+                            <td>{{ product.price|number_format(2, ',', ' ') }} €</td>
+                            <td>
+                                <span class="badge bg-{{ product.displayStock > 10 ? 'success' : (product.displayStock > 0 ? 'warning' : 'danger') }}">
+                                    {{ product.displayStock }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if product.status.value == 'available' %}
+                                    <span class="badge bg-success">{{ 'product.available'|trans }}</span>
+                                {% elseif product.status.value == 'out_of_stock' %}
+                                    <span class="badge bg-danger">{{ 'product.out_of_stock'|trans }}</span>
+                                {% else %}
+                                    <span class="badge bg-warning">{{ 'product.pre_order'|trans }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <a href="{{ path('admin_product_edit', {id: product.id}) }}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i> {{ 'admin.edit'|trans }}
+                                </a>
+                                <form method="post" action="{{ path('admin_product_delete', {id: product.id}) }}" style="display:inline;" onsubmit="return confirm('{{ 'admin.delete_product'|trans }}');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">
+                                {{ 'product.no_products'|trans }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if products.currentPageNumber > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('admin_product_index', {'page': 1}) }}">
+                        <i class="fas fa-angle-double-left"></i>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('admin_product_index', {'page': products.currentPageNumber - 1}) }}">
+                        <i class="fas fa-angle-left"></i>
+                    </a>
+                </li>
+            {% endif %}
+
+            {% for page in products.paginationData.pageRange %}
+                {% if page == products.currentPageNumber %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ page }}</span>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ path('admin_product_index', {'page': page}) }}">{{ page }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if products.currentPageNumber < products.paginationData.pageRange|last %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('admin_product_index', {'page': products.currentPageNumber + 1}) }}">
+                        <i class="fas fa-angle-right"></i>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('admin_product_index', {'page': products.paginationData.pageRange|last}) }}">
+                        <i class="fas fa-angle-double-right"></i>
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+{% endblock %}

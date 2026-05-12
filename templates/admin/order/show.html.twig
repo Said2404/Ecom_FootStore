@@ -1,0 +1,117 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'admin.order_details'|trans }} - Admin{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5">{{ 'order.title'|trans }} #{{ order.reference }}</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('admin_order_edit', {id: order.id}) }}" class="btn btn-warning">
+                <i class="fas fa-edit"></i> {{ 'admin.modify_status'|trans }}
+            </a>
+            <a href="{{ path('admin_order_index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> {{ 'button.back'|trans }}
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-user"></i> {{ 'order.customer_info'|trans }}</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>{{ 'ui.customer_name'|trans }} :</strong> {{ order.user.firstName }} {{ order.user.lastName }}</p>
+                    <p><strong>{{ 'ui.customer_email'|trans }} :</strong> {{ order.user.email }}</p>
+                    <p><strong>{{ 'order.order_date'|trans }} :</strong> {{ order.createdAt|date('d/m/Y à H:i') }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-map-marker-alt"></i> {{ 'order.delivery_address'|trans }}</h5>
+                </div>
+                <div class="card-body">
+                    {% if order.address %}
+                        <p>{{ order.address.street }}</p>
+                        <p>{{ order.address.postalCode }} {{ order.address.city }}</p>
+                        <p>{{ order.address.country }}</p>
+                    {% else %}
+                        <p class="text-muted">{{ 'order.no_address'|trans }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0"><i class="fas fa-shopping-bag"></i> {{ 'order.items'|trans }}</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>{{ 'product.name'|trans }}</th>
+                            <th>{{ 'product.size'|trans }}</th>
+                            <th>{{ 'product.price'|trans }} {{ 'form.unit'|trans|default('unitaire') }}</th>
+                            <th>{{ 'cart.quantity'|trans }}</th>
+                            <th class="text-end">{{ 'order.total'|trans }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.orderItems %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>
+                                {% if item.size %}
+                                    <strong>{{ item.size }}</strong>
+                                {% else %}
+                                    <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ item.productPrice|number_format(2, ',', ' ') }} €</td>
+                            <td>{{ item.quantity }}</td>
+                            <td class="text-end"><strong>{{ (item.productPrice * item.quantity)|number_format(2, ',', ' ') }} €</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-active">
+                            <td colspan="4" class="text-end"><strong>{{ 'order.total_order'|trans }} :</strong></td>
+                            <td class="text-end"><strong class="fs-5">{{ order.totalAmount|number_format(2, ',', ' ') }} €</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning">
+            <h5 class="mb-0"><i class="fas fa-info-circle"></i> {{ 'ui.order_status'|trans }}</h5>
+        </div>
+        <div class="card-body">
+            {% set statusClass = {
+                'PENDING': 'warning',
+                'PREPARING': 'info',
+                'SHIPPED': 'primary',
+                'DELIVERED': 'success',
+                'CANCELLED': 'danger'
+            } %}
+            <h3>
+                <span class="badge bg-{{ statusClass[order.status.value] ?? 'secondary' }}">
+                    {{ ('order.' ~ order.status.value|lower)|trans }}
+                </span>
+            </h3>
+        </div>
+    </div>
+</div>
+{% endblock %}

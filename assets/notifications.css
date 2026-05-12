@@ -1,0 +1,80 @@
+/* Flash Messages Styling */
+.flash-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    border-radius: 0;
+    z-index: 9999;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.3s ease-out;
+    font-weight: 500;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Success Message */
+.alert-success.flash-message {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-success.flash-message .btn-close {
+    filter: invert(0.5);
+}
+
+/* Error/Danger Message */
+.alert-danger.flash-message {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.alert-danger.flash-message .btn-close {
+    filter: invert(0.5);
+}
+
+/* Icon Styling */
+.flash-message i {
+    font-size: 1.2em;
+}
+
+.alert-success.flash-message i {
+    color: #155724;
+}
+
+.alert-danger.flash-message i {
+    color: #721c24;
+}
+
+/* Fade Out Animation */
+.flash-message.fade {
+    animation: slideUp 0.3s ease-in forwards;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}
+
+/* Alert dismiss smooth transition */
+.alert {
+    transition: all 0.3s ease-in-out;
+}

@@ -1,0 +1,246 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'checkout.title'|trans }} - FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans }}</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_cart') }}">{{ 'navigation.cart'|trans }}</a></li>
+            <li class="breadcrumb-item active">{{ 'checkout.title'|trans }}</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4">
+        <i class="fas fa-shopping-cart"></i> {{ 'checkout.title'|trans }}
+    </h1>
+
+    <div class="row">
+        <!-- Formulaire commande -->
+        <div class="col-lg-8">
+            <!-- Récapitulatif commande -->
+            <div class="card mb-4 shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-receipt"></i> {{ 'order.details'|trans }}</h5>
+                </div>
+                <div class="card-body">
+                    {% for productId, item in cart %}
+                        <div class="d-flex justify-content-between align-items-start mb-4 pb-4 border-bottom" style="gap: 1.5rem;">
+                            {% if item.product.images|length > 0 %}
+                                <img src="{{ item.product.images[0].url }}" 
+                                     alt="{{ item.product|localizedName }}" 
+                                     style="width: 150px; height: 110px; object-fit: cover; border-radius: 8px; flex-shrink: 0;">
+                            {% endif %}
+                            <div style="flex: 1;">
+                                <h5 class="mb-2" style="font-size: 1.1rem; font-weight: 700; color: #1f2937;">{{ item.product|localizedName }}</h5>
+                                <p class="mb-2" style="font-size: 0.95rem; color: #6b7280;"><strong>{{ 'ui.quantity'|trans }}:</strong> {{ item.quantity }}</p>
+                                {% if item.size %}
+                                    <p class="mb-0" style="font-size: 0.95rem; color: #6b7280;"><strong>{{ 'ui.size'|trans }}:</strong> {{ item.size }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Sélectionner adresse de livraison -->
+            <div class="card mb-4 shadow-sm border-0">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-map-marker-alt"></i> {{ 'checkout.select_address'|trans }}</h5>
+                </div>
+                <div class="card-body">
+                    {% if addresses|length > 0 %}
+                        <div class="list-group">
+                            {% for address in addresses %}
+                                <label class="list-group-item d-flex gap-3 mb-0 cursor-pointer">
+                                    <input class="form-check-input flex-shrink-0 address-radio" 
+                                           type="radio" 
+                                           name="addressId" 
+                                           value="{{ address.id }}" 
+                                           {% if loop.first %}checked{% endif %}>
+                                    <div class="pt-0">
+                                        <h6 class="mb-1">{{ address.street }}</h6>
+                                        <p class="mb-0 text-muted">
+                                            {{ address.postalCode }} {{ address.city }}<br>
+                                            {{ address.country }}
+                                        </p>
+                                    </div>
+                                </label>
+                            {% endfor %}
+                        </div>
+                        <a href="{{ path('app_address_add') }}" class="btn btn-sm btn-outline-secondary mt-3">
+                            <i class="fas fa-plus"></i> {{ 'checkout.add_address'|trans }}
+                        </a>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i> 
+                            {{ 'checkout.no_address'|trans }}
+                            <a href="{{ path('app_address_add') }}" class="alert-link">{{ 'address.add_address'|trans }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Sélectionner carte bancaire -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-credit-card"></i> {{ 'checkout.select_card'|trans }}</h5>
+                </div>
+                <div class="card-body">
+                    {% if creditCards|length > 0 %}
+                        <div class="list-group">
+                            {% for card in creditCards %}
+                                <label class="list-group-item d-flex gap-3 mb-0 cursor-pointer">
+                                    <input class="form-check-input flex-shrink-0 card-radio" 
+                                           type="radio" 
+                                           name="creditCard" 
+                                           value="{{ card.id }}"
+                                           {% if card.isDefault or loop.first %}checked{% endif %}>
+                                    <div class="pt-0 flex-grow-1">
+                                        <h6 class="mb-1">
+                                            •••• •••• •••• {{ card.cardNumber|slice(-4) }}
+                                            {% if card.isDefault %}<span class="badge bg-success ms-2">{{ 'form.default'|trans|default('Par défaut') }}</span>{% endif %}
+                                        </h6>
+                                        <p class="mb-0 text-muted">
+                                            {{ card.cardholderName|upper }} • Expire: {{ '%02d'|format(card.expiryMonth) }}/{{ card.expiryYear|slice(-2) }}
+                                        </p>
+                                    </div>
+                                </label>
+                            {% endfor %}
+                        </div>
+                        <a href="{{ path('app_credit_cards_add') }}" class="btn btn-sm btn-outline-secondary mt-3">
+                            <i class="fas fa-plus"></i> {{ 'checkout.add_card'|trans }}
+                        </a>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i> 
+                            {{ 'checkout.no_card'|trans }}
+                            <a href="{{ path('app_credit_cards_add') }}" class="alert-link">{{ 'credit_card.add_card'|trans }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Résumé latéral -->
+        <div class="col-lg-4">
+            <div class="card shadow-lg sticky-top border-0" style="top: 20px;">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-calculator"></i> {{ 'order.details'|trans }}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-3" style="font-size: 1.05rem;">
+                            <span style="font-weight: 600; color: #4a5568;">{{ 'checkout.articles'|trans }}:</span>
+                            <strong style="font-size: 1.2rem; color: #1f2937;">{{ cart|length }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3" style="font-size: 1.05rem;">
+                            <span style="font-weight: 600; color: #4a5568;">{{ 'order.amount'|trans }}:</span>
+                            <strong style="font-size: 1.2rem; color: #1f2937;">{{ total|number_format(2, ',', ' ') }} €</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3" style="font-size: 1.05rem;">
+                            <span style="font-weight: 600; color: #4a5568;">{{ 'form.shipping'|trans|default('Livraison') }}:</span>
+                            <strong class="text-success" style="font-size: 1.2rem;">{{ 'form.free'|trans|default('Gratuite') }}</strong>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between" style="gap: 1rem;">
+                            <h4 style="margin: 0; font-weight: 700; color: #1f2937;">{{ 'order.total'|trans }}:</h4>
+                            <h4 style="margin: 0; color: var(--primary); font-weight: 800; font-size: 1.6rem; background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{ total|number_format(2, ',', ' ') }} €</h4>
+                        </div>
+                    </div>
+
+                    {% if addresses|length > 0 and creditCards|length > 0 %}
+                        <form method="POST" id="submitCheckout" action="">
+                            <input type="hidden" name="addressId" id="addressIdInput" value="{{ addresses[0].id }}">
+                            <input type="hidden" name="creditCard" id="creditCardInput" value="{% if defaultCard %}{{ defaultCard.id }}{% else %}{{ creditCards[0].id }}{% endif %}">
+                            
+                            <button type="submit" class="btn btn-success btn-lg w-100 mb-2">
+                                <i class="fas fa-check-circle"></i> {{ 'checkout.pay'|trans }}
+                            </button>
+                        </form>
+                    {% else %}
+                        <button class="btn btn-secondary btn-lg w-100 mb-2" disabled>
+                            {% if addresses|length == 0 %}{{ 'checkout.add_address'|trans }}{% else %}{{ 'checkout.add_card'|trans }}{% endif %}
+                        </button>
+                    {% endif %}
+
+                    <a href="{{ path('app_cart') }}" class="btn btn-outline-primary btn-lg w-100">
+                        <i class="fas fa-arrow-left"></i> {{ 'button.back_to_cart'|trans }}
+                    </a>
+
+                    <div class="alert alert-success mt-3" role="alert">
+                        <i class="fas fa-lock"></i>
+                        <small><strong>{{ 'common.security'|trans|default('Paiement sécurisé') }}</strong> - {{ 'form.secure_payment_info'|trans|default('Vos informations sont protégées') }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialiser l'action du formulaire au chargement
+    function updateFormAction() {
+        const addressIdInput = document.getElementById('addressIdInput');
+        const firstAddressId = addressIdInput.value;
+        if (firstAddressId) {
+            document.getElementById('submitCheckout').action = "{{ path('app_checkout_confirm', {addressId: '__REPLACE__'}) }}".replace('__REPLACE__', firstAddressId);
+        }
+    }
+
+    // Gérer les radios pour les adresses
+    document.querySelectorAll('.address-radio').forEach(radio => {
+        radio.addEventListener('change', function() {
+            document.getElementById('addressIdInput').value = this.value;
+            document.getElementById('submitCheckout').action = "{{ path('app_checkout_confirm', {addressId: '__REPLACE__'}) }}".replace('__REPLACE__', this.value);
+        });
+    });
+
+    // Gérer les radios pour les cartes
+    document.querySelectorAll('.card-radio').forEach(radio => {
+        radio.addEventListener('change', function() {
+            document.getElementById('creditCardInput').value = this.value;
+        });
+    });
+
+    // Gérer la soumission du formulaire
+    document.getElementById('submitCheckout').addEventListener('submit', function(e) {
+        const addressId = document.getElementById('addressIdInput').value;
+        if (!addressId) {
+            e.preventDefault();
+            alert('{{ 'checkout.please_select_address'|trans }}');
+            return false;
+        }
+    });
+
+    // Initialiser au chargement
+    updateFormAction();
+</script>
+
+<style>
+    .list-group-item {
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .list-group-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+
+    .sticky-top {
+        top: 80px !important;
+    }
+
+    @media (max-width: 768px) {
+        .sticky-top {
+            position: static !important;
+            margin-top: 30px;
+        }
+    }
+</style>
+{% endblock %}

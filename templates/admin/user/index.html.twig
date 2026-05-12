@@ -1,0 +1,113 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Gestion des utilisateurs - Admin{% endblock %}
+
+{% block body %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5">{{ 'admin.users'|trans }}</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> {{ 'button.back'|trans }}
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>{{ 'admin.id'|trans|default('ID') }}</th>
+                            <th>{{ 'form.first_name'|trans }}</th>
+                            <th>{{ 'form.last_name'|trans }}</th>
+                            <th>{{ 'form.email'|trans }}</th>
+                            <th>{{ 'admin.roles'|trans }}</th>
+                            <th class="text-end">{{ 'admin.actions'|trans }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.firstName }}</td>
+                            <td>{{ user.lastName }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                {% for role in user.roles %}
+                                    <span class="badge bg-{{ role == 'ROLE_ADMIN' ? 'danger' : 'primary' }}">
+                                        {{ role }}
+                                    </span>
+                                {% endfor %}
+                            </td>
+                            <td class="text-end">
+                                <a href="{{ path('admin_user_edit', {id: user.id}) }}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i> {{ 'admin.edit'|trans }}
+                                </a>
+                                <form method="post" action="{{ path('admin_user_delete', {id: user.id}) }}" style="display:inline;" onsubmit="return confirm('{{ 'admin.delete_user'|trans }}');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">
+                                {{ 'form.no_users'|trans|default('Aucun utilisateur trouvé') }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if users.currentPageNumber > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('admin_user_index', {'page': 1}) }}">
+                        <i class="fas fa-angle-double-left"></i>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('admin_user_index', {'page': users.currentPageNumber - 1}) }}">
+                        <i class="fas fa-angle-left"></i>
+                    </a>
+                </li>
+            {% endif %}
+
+            {% for page in users.paginationData.pageRange %}
+                {% if page == users.currentPageNumber %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ page }}</span>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ path('admin_user_index', {'page': page}) }}">{{ page }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if users.currentPageNumber < users.paginationData.pageRange|last %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('admin_user_index', {'page': users.currentPageNumber + 1}) }}">
+                        <i class="fas fa-angle-right"></i>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('admin_user_index', {'page': users.paginationData.pageRange|last}) }}">
+                        <i class="fas fa-angle-double-right"></i>
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+{% endblock %}

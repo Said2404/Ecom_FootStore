@@ -1,0 +1,505 @@
+app:
+  title: FOOT STORE
+
+navigation:
+  home: Home
+  catalog: Catalog
+  cart: Cart
+  account: My Account
+  admin: Administration
+  login: Login
+  logout: Logout
+  register: Sign Up
+  my_account: My Account
+  my_addresses: My Addresses
+  my_cards: My Cards
+  my_orders: My Orders
+  dashboard: Dashboard
+  search: Search a product
+  my_profile: My Profile
+  edit_info: Edit my Info
+  change_password: Change Password
+
+breadcrumb:
+  home: Home
+
+home:
+  welcome: "Welcome to the best online football equipment store!"
+  description: "Find all your favorite football equipment: shoes, jerseys, accessories and much more."
+  featured_products: "Featured Products"
+  top_products: "Top Products"
+  fast_shipping: "Fast & Secure Delivery"
+  shipping_info: "Your equipment arrives quickly and in perfect condition"
+  secure_payment: "Secure Payment"
+  payment_info: "Your data is protected and encrypted"
+  free_returns: "Free Returns"
+  returns_info: "30 days to change your mind"
+
+footer:
+  copyright: "© 2025 FOOT STORE. All rights reserved."
+  contact: Contact
+  legal: Legal Notice
+  privacy: Privacy Policy
+
+product:
+  name: Name
+  price: Price
+  description: Description
+  description_fr: "Description (FR)"
+  description_en: "Description (EN)"
+  stock: Stock
+  status: Status
+  status_available: Available
+  status_out_of_stock: Out of Stock
+  status_pre_order: Pre-order
+  category: Category
+  size: Size
+  select_size: "-- Select a size --"
+  select_available_sizes: "Select available sizes for this product"
+  shoe_size: "shoe size"
+  available: Available
+  unavailable: Unavailable
+  out_of_stock: Out of Stock
+  in_stock: In Stock
+  pre_order: Pre-order
+  add_to_cart: Add to Cart
+  view_details: View Details
+  edit: Edit
+  delete: Delete
+  choose_category: "-- Select a category --"
+  select_category: "Choose a category..."
+  no_products: No products found
+  no_users: No users found
+  no_orders: No orders found
+  confirm_delete_product: "Are you sure you want to delete this product?"
+  confirm_delete_user: "Are you sure you want to delete this user?"
+  reviews: reviews
+  similar_products: Similar Products
+  sku: "Item Number"
+  free_shipping: "Free Delivery"
+  free_shipping_desc: "We care for your orders from delivery onwards"
+  easy_return: "Easy Returns"
+  easy_return_desc: "Free returns within 30 days"
+  secure_payment: "Secure Payment"
+  secure_payment_desc: "Your data is protected and encrypted"
+  please_select_size: "Please select a size"
+  pre_order_notice: "Product on pre-order"
+  pre_order_desc: "This product will be shipped as soon as it is available. You can reserve your copy right now."
+
+common:
+  filter: Filter by Category
+  all: All Products
+  products: products
+  stock: in stock
+  view: View Details
+  add_to_cart: Add to Cart
+  unavailable: Out of Stock
+  security: Security
+
+catalog:
+  discover: "Discover our exclusive collection of football equipment"
+  filter_by_category: "Filter by category"
+  all_products: "All products"
+  no_products: "No products found"
+  try_other_filters: "Try other filters"
+
+catalogue:
+  title: Catalog
+  subtitle: Discover our complete selection of football equipment
+
+category:
+  shoes_football: Football Shoes
+  jerseys: Jerseys
+  protections: Protections
+  balls: Balls
+
+cart:
+  title: My Cart
+  empty: Your cart is empty
+  total: Total
+  checkout: Proceed to Checkout
+  remove: Remove
+  confirm_remove: "Are you sure you want to delete this product?"
+  quantity: Quantity
+  update: Update
+  continue_shopping: Continue Shopping
+
+order:
+  title: My Orders
+  title_order: Order
+  reference: Reference
+  date: Date
+  status: Status
+  total: Total
+  details: Details
+  pending: Pending
+  pre_order: Pre-Order
+  confirmed: Confirmed
+  preparing: Preparing
+  shipped: Shipped
+  delivered: Delivered
+  cancelled: Cancelled
+  items: Ordered Items
+  amount: Total Amount
+  unavailable_product: Unavailable Item
+  quantity_articles: item(s)
+  address_not_available: Address Not Available
+  shipping_cost: Shipping Cost
+  no_orders: "You have no orders yet."
+  confirmed_status: Confirmed
+  shipped_status: Shipped
+  delivered_status: Delivered
+  summary: Summary
+  subtotal: Subtotal
+  total_order: "Order Total"
+  customer_info: "Customer Information"
+  delivery_address: "Delivery Address"
+  order_date: "Order Date"
+  no_address: "No Address"
+  order_summary: "Order Summary"
+  client: "Client"
+
+admin:
+  dashboard: Dashboard
+  panel: Admin Panel
+  overview: Overview of your store
+  users: Users
+  products: Products
+  orders: Orders
+  categories: Categories
+  statistics: Statistics
+  total_products: Total Products
+  total_users: Total Users
+  total_orders: Total Orders
+  latest_orders: Latest 5 Orders
+  availability_ratio: Availability Ratio
+  availability: Product Availability
+  total_sales: Total Sales
+  by_category: Products by Category
+  sales_6months: Revenue (Last 6 Months)
+  add_product: Add a Product
+  edit_product: Edit Product
+  delete_product: Are you sure you want to delete this product?
+  add_user: Add User
+  edit_user: Edit User
+  delete_user: Are you sure you want to delete this user?
+  client: Client
+  articles: "article(s)"
+  back: Back
+  cancel: Cancel
+  save: Save
+  edit: Edit
+  delete: Delete
+  view: View
+  view_all: View All
+  no_orders: No orders yet
+  create: Create
+  id: ID
+  roles: Roles
+  actions: Actions
+  confirm_delete: "Are you sure you want to delete?"
+  multiple_images: You can select multiple images
+  add_image_url: Add via URL
+  add_image_url_button: "Add a URL"
+  refresh: Refresh
+  user_management: User Management
+  product_management: Product Management
+  select_category: "-- Select a category --"
+  select_status: "-- Select a status --"
+  remove_image: Delete
+  order_management: Order Management
+  order_details: Order Details
+  edit_order_status: Modify order status #
+  modify_status: Modify
+  refreshing: Refreshing...
+  refresh_error: Refresh error
+  image_management: Image Management
+  available_sizes: Available Sizes
+  select_sizes_text: Select the available sizes for this product
+  no_sizes_available: No sizes available. Please create some first.
+  role_user_required: "ROLE_USER (required)"
+  role_admin_optional: "ROLE_ADMIN (administrator)"
+
+form:
+  first_name: First Name
+  last_name: Last Name
+  email: Email
+  password: Password
+  password_confirm: Confirm Password
+  street: Street
+  postal_code: Postal Code
+  city: City
+  country: Country
+  submit: Submit
+  cancel: Cancel
+  save: Save
+  firstName: First Name
+  lastName: Last Name
+  confirm_delete: Are you sure?
+  non_editable: non-editable
+  shipping: Shipping
+  add_product: Add a Product
+  product_name: Product Name
+  category: Category
+  choose_category: "Choose a category..."
+  price_eur: "Price (€)"
+  total_stock: Total Stock
+  status: Status
+  available: Available
+  out_of_stock: Out of Stock
+  pre_order: Pre-order
+  status_available: Available
+  status_out_of_stock: Out of Stock
+  status_pre_order: Pre-order
+  description: Description
+  stock: "Total Stock"
+  no_sizes: "No sizes available. Please create some first."
+  deprecated_field: "Deprecated field (used for backward compatibility)"
+  image_management: Image Management
+  upload_images: Upload Images
+  select_files: "Select files"
+  no_file_chosen: No file chosen
+  file_selected: "file(s) selected"
+  multiple_images: You can select multiple images
+  or_add_via_url: Or add via URL
+  add_url: "Add a URL"
+  delete_image: Delete
+  available_sizes: Available Sizes
+  select_sizes: Select available sizes for this product
+  clothing: "(clothing)"
+  shoe: "(shoe)"
+  xs: "XS"
+  s: "S"
+  m: "M"
+  l: "L"
+  xl: "XL"
+  xxl: "XXL"
+  size_36: "36"
+  size_37: "37"
+  size_38: "38"
+  size_39: "39"
+  size_40: "40"
+  size_41: "41"
+  size_42: "42"
+  size_43: "43"
+  size_44: "44"
+  size_45: "45"
+  free: Free
+  default: Default
+  no_address: No Address Registered
+  no_card: No Credit Card Registered
+  current_password: Current Password
+  enter_current_password: Enter your current password to confirm your identity
+  new_password: New Password
+  confirm_password: Confirm new password
+  secure_payment_info: Your payment information is stored securely.
+  expiry_month: Expiry Month
+  expiry_year: Expiry Year
+  unit: unit
+  status_required: Status is required
+
+login:
+  title: Login
+  submit: Sign In
+  no_account: Don't have an account yet?
+  register_here: Sign up here
+
+register:
+  title: Create Account
+  submit: Sign Up
+  already_account: Already have an account?
+  login_here: Sign in here
+  email_help: Enter your email address
+  password_help: Minimum 6 characters
+
+validation:
+  not_blank: This field cannot be empty
+  invalid_email: Invalid email
+  short_password: Password must be at least 8 characters
+  password_mismatch: Passwords do not match
+  required_field: Required field
+  password_min_length: Password must be at least 8 characters
+  min_8_chars: At least 8 characters
+  password_match: Must match new password
+
+security:
+  login: Login
+  logout: Logout
+  register: Register
+  forgotten_password: Forgotten Password
+  remember_me: Remember Me
+
+categories:
+  shoes: "Football Shoes"
+  jerseys: "Jerseys"
+  accessories: "Accessories"
+  protections: "Protections"
+  balls: "Balls"
+
+message:
+  success: Operation successful
+  error: An error occurred
+  product_added: Product added to cart
+  product_removed: Product removed from cart
+  order_placed: Order placed successfully
+  order_split_notification: "Your cart contained pre-order items. We have created 2 separate orders: one for available items (immediate shipment) and one for pre-order items (shipment upon availability)."
+  insufficient_stock: "Insufficient stock for %product%"
+  registration_success: "Registration successful! Please log in now."
+  profile_updated: "Profile updated successfully"
+  password_changed: "Password changed successfully"
+  card_added: "Credit card added successfully"
+  card_modified: "Credit card modified successfully"
+  card_deleted: "Credit card deleted successfully"
+  card_default: "Card set as default"
+  card_not_selected: "Please select a credit card"
+  card_invalid: "Invalid credit card"
+  address_added: "Address added successfully"
+  address_modified: "Address modified successfully"
+  address_deleted: "Address deleted successfully"
+  address_default: "Address set as default"
+  all_fields_required: "All fields are required"
+  email_already_used: "Email already in use"
+  current_password_incorrect: "Current password is incorrect"
+  passwords_not_match: "New passwords do not match"
+  password_same_as_old: "New password must be different from current password"
+  empty_cart: "Your cart is empty"
+  invalid_address: "Invalid address"
+  insufficient_stock_details: "Insufficient stock for \"%product%\". Available: %available%, Requested: %requested%"
+  cart_error: "Error: %error%"
+  quantity_updated: "Quantity updated"
+  cart_cleared: "Cart cleared"
+  login_required: "You must be logged in to place an order"
+  product_not_found: "Product not found"
+  continue_shopping: "Continue shopping"
+  product_created: "Product created successfully!"
+  product_updated: "Product updated successfully!"
+  product_deleted: "Product deleted successfully!"
+  product_in_use: "This product cannot be deleted because it is used in an order!"
+  product_not_available_preorder: "This product is currently on pre-order and is not available for ordering."
+  product_out_of_stock: "This product is out of stock and cannot be ordered."
+  user_updated: "User updated successfully!"
+  user_deleted: "User deleted successfully!"
+  cannot_delete_own_account: "You cannot delete your own account!"
+  order_updated: "Order updated successfully!"
+  roles_changed_reconnect: "Your roles have been changed. Please log in again for the changes to take effect."
+button:
+  add: Add
+  edit: Edit
+  delete: Delete
+  save: Save
+  cancel: Cancel
+  back: Back
+  submit: Submit
+  validate: Validate
+  add_card: Add a Card
+  add_address: Add an Address
+  edit_profile: Edit Profile
+  set_default: Set as Default
+  change_password: Change Password
+  save_changes: Save Changes
+  back_to_cart: Back to Cart
+  edit_card: Edit Card
+  add_card_full: Add a Card
+  edit_address: Edit Address
+  confirm_change_pwd: Change Password
+  details: Details
+  add_image_url: "Add a URL"
+  remove_image: Delete
+  articles_commandés: Ordered Items
+  default: Default
+
+profile:
+  title: My Account
+  my_profile: My Profile
+  first_name: First Name
+  last_name: Last Name
+  email: Email
+  created_at: Account Created on
+  edit_profile: Edit Profile
+  change_pwd: Change Password
+
+credit_card:
+  title: My Cards
+  add_card: Add a Card
+  add_new_card: Add a New Card
+  delete_card: Delete
+  cardholder: Cardholder
+  number: Number
+  expiry: Expiry
+  cvv: CVV
+  card_number: CARD NUMBER
+  cardholder_label: CARDHOLDER
+  valid_thru: VALID THRU
+  cardholder_placeholder: Cardholder Name
+
+address:
+  title: My Addresses
+  add_address: Add an Address
+  add_new_address: Add a New Address
+  street: Street
+  postal_code: Postal Code
+  city: City
+  country: Country
+  edit_address: Edit Address
+
+checkout:
+  title: Payment
+  select_address: Select an Address
+  select_card: Select a Card
+  no_address: No Address
+  no_card: No Card
+  pay: Pay
+  articles: Items
+  add_address: Add an Address
+  add_card: Add a Card
+  add_first_address: Add an address first
+  select_address_first: Add an Address
+  select_card_or_address: Add an address first
+  please_select_address: Please select an address
+search:
+  min_chars: "Type at least 2 characters to see suggestions"
+  use_search: "Use the search field above to find your products"
+  page_title: Search
+  search_placeholder: "Search for a product..."
+  search_button: Search
+  results_for: "Results for"
+  no_results: "No products found"
+  no_results_message: "We could not find any products matching"
+  view_all_products: "View all products"
+  enter_search_term: "Enter a search term"
+
+card:
+  card_number: "CARD NUMBER"
+  valid_thru: "VALID THRU"
+  no_cards: "No credit card registered"
+  add_first_card: "Add your first credit card for payments"
+  set_default: "Set as Default"
+  set_as_default: "Set as default card"
+  default: "Default"
+
+checkout_old:
+  no_address: "You don't have a registered address"
+  shipping_fees: "Shipping Fees"
+
+ui:
+  product_name: Product Name
+  product_name_fr: Product Name (FR)
+  product_name_en: Product Name (EN)
+  email_cannot_edit: "Email cannot be modified"
+  name: Name
+  status: Status
+  order_status: Order Status
+  customer_name: Name
+  customer_email: Email
+  first_name: First Name
+  last_name: Last Name
+  password: Password
+  confirm_password: Confirm Password
+  size: Size
+  choose_size: "-- Choose a size --"
+  category: Category
+  price: "Price (€)"
+  quantity: Quantity
+  roles: Roles
+  stock: Stock
+  required_field: "Required"

@@ -1,0 +1,113 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'credit_card.title'|trans }} - FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans }}</a></li>
+            <li class="breadcrumb-item active">{{ 'navigation.my_account'|trans }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Sidebar Menu -->
+        <div class="col-md-3">
+            {% set current_page = 'cards' %}
+            {% include 'components/profile_sidebar.html.twig' %}
+        </div>
+
+        <!-- Cards Content -->
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fas fa-credit-card"></i> {{ 'credit_card.title'|trans }}</h4>
+                    <a href="{{ path('app_credit_cards_add') }}" class="btn btn-light btn-sm">
+                        <i class="fas fa-plus"></i> {{ 'button.add'|trans }}
+                    </a>
+                </div>
+                <div class="card-body">
+                    <!-- Messages flash -->
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label == 'success' ? 'success' : 'danger' }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+
+                    <!-- Liste des cartes -->
+                    {% if cards|length > 0 %}
+                        <div class="row">
+                            {% for card in cards %}
+                                <div class="col-md-12 mb-4">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <!-- Carte de crédit style -->
+                                            <div class="credit-card-display h-100 shadow-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                                                <div style="min-height: 220px; display: flex; flex-direction: column; padding: 1.5rem;">
+                                                    <!-- Chip -->
+                                                    <div class="mb-4">
+                                                        <div style="width: 50px; height: 40px; background-color: rgba(255,255,255,0.3); border-radius: 8px;"></div>
+                                                    </div>
+
+                                                    <!-- Numéro de carte masqué -->
+                                                    <div class="mb-auto">
+                                                        <p class="mb-1 small" style="opacity: 0.8;">{{ 'card.card_number'|trans }}</p>
+                                                        <p class="fs-5 font-monospace" style="letter-spacing: 2px; font-weight: 600;">
+                                                            •••• •••• •••• {{ card.number|slice(-4) }}
+                                                        </p>
+                                                    </div>
+
+                                                    <!-- Info en bas -->
+                                                    <div class="d-flex justify-content-between">
+                                                        <div>
+                                                            <p class="mb-1 small" style="opacity: 0.8;">{{ 'card.valid_thru'|trans }}</p>
+                                                            <p class="mb-0">{{ card.expirationDate }}</p>
+                                                        </div>
+                                                        {% if card.isDefault %}
+                                                            <span class="badge bg-light text-dark align-self-end">{{ 'card.default'|trans }}</span>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 d-flex flex-column justify-content-center">
+                                            <!-- Actions -->
+                                            <div class="d-flex flex-column gap-2">
+                                                {% if not card.isDefault %}
+                                                    <form method="POST" action="{{ path('app_credit_cards_set_default', {id: card.id}) }}">
+                                                        <button type="submit" class="btn btn-info w-100">
+                                                            <i class="fas fa-star"></i> {{ 'card.set_default'|trans }}
+                                                        </button>
+                                                    </form>
+                                                {% endif %}
+                                                <form method="POST" action="{{ path('app_credit_cards_delete', {id: card.id}) }}" onsubmit="return confirm('{{ 'form.confirm_delete'|trans }}');">
+                                                    <button type="submit" class="btn btn-danger w-100">
+                                                        <i class="fas fa-trash"></i> {{ 'button.delete'|trans }}
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info text-center py-5">
+                            <i class="fas fa-inbox fa-3x mb-3 d-block"></i>
+                            <h4>{{ 'card.no_cards'|trans }}</h4>
+                            <p class="mb-3">{{ 'card.add_first_card'|trans }}</p>
+                            <a href="{{ path('app_credit_cards_add') }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> {{ 'button.add'|trans }}
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

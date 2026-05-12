@@ -1,0 +1,64 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Inscription - FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h1 class="card-title text-center mb-4">{{ 'register.title'|trans }}</h1>
+
+                    {% if error %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ error }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{{ path('app_register') }}" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="firstName" class="form-label">{{ 'form.firstName'|trans }}</label>
+                            <input type="text" name="firstName" id="firstName" class="form-control" value="">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="lastName" class="form-label">{{ 'form.lastName'|trans }}</label>
+                            <input type="text" name="lastName" id="lastName" class="form-control" value="">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">{{ 'form.email'|trans }}</label>
+                            <input type="email" name="email" id="inputEmail" class="form-control" required>
+                            <small class="form-text text-muted">{{ 'register.email_help'|trans }}</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">{{ 'form.password'|trans }}</label>
+                            <input type="password" name="password" id="inputPassword" class="form-control" required>
+                            <small class="form-text text-muted">{{ 'register.password_help'|trans }}</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPasswordConfirm" class="form-label">{{ 'form.password_confirm'|trans }}</label>
+                            <input type="password" name="password_confirm" id="inputPasswordConfirm" class="form-control" required>
+                        </div>
+
+                        <button class="w-100 btn btn-lg btn-success" type="submit">
+                            {{ 'register.submit'|trans }}
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <p class="text-center">
+                        {{ 'register.already_account'|trans }}
+                        <a href="{{ path('app_login') }}" class="text-decoration-none">{{ 'register.login_here'|trans }}</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

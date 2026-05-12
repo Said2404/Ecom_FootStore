@@ -1,0 +1,272 @@
+/* ============================================
+   ADMIN DASHBOARD STYLING
+   ============================================ */
+
+/* KPI Cards - Colorful & Modern */
+.row.g-4 > .col-lg-3 .card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    color: white;
+    position: relative;
+}
+
+/* Bleu - Produits */
+.row.g-4 > .col-lg-3:nth-child(1) .card {
+    background: linear-gradient(135deg, #0d6efd 0%, #0952cc 100%);
+}
+
+/* Vert - Utilisateurs */
+.row.g-4 > .col-lg-3:nth-child(2) .card {
+    background: linear-gradient(135deg, #198754 0%, #146c43 100%);
+}
+
+/* Orange - Commandes */
+.row.g-4 > .col-lg-3:nth-child(3) .card {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+    color: #2c3e50;
+}
+
+/* Cyan - Total */
+.row.g-4 > .col-lg-3:nth-child(4) .card {
+    background: linear-gradient(135deg, #0dcaf0 0%, #0aa2c0 100%);
+}
+
+.row.g-4 > .col-lg-3 .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at top right, rgba(255,255,255,0.1), transparent);
+    pointer-events: none;
+}
+
+.row.g-4 > .col-lg-3 .card:hover {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+    transform: translateY(-8px) scale(1.02);
+}
+
+.row.g-4 > .col-lg-3 .card .card-body {
+    padding: 28px 24px;
+    background: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.row.g-4 > .col-lg-3 .card .card-text {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.88;
+    margin-bottom: 12px;
+}
+
+.row.g-4 > .col-lg-3 .card .card-title {
+    font-size: 40px;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.row.g-4 > .col-lg-3 .card i {
+    display: none;
+}
+
+/* Responsive KPI Cards */
+@media (max-width: 992px) {
+    .row.g-4 > .col-lg-3 .card .card-title {
+        font-size: 32px;
+    }
+    
+    .row.g-4 > .col-lg-3 .card i {
+        font-size: 44px;
+    }
+}
+
+@media (max-width: 768px) {
+    .row.g-4 > .col-lg-3 .card .card-body {
+        padding: 22px 18px;
+    }
+    
+    .row.g-4 > .col-lg-3 .card .card-title {
+        font-size: 28px;
+    }
+    
+    .row.g-4 > .col-lg-3 .card i {
+        font-size: 36px;
+    }
+}
+
+/* Charts Cards */
+.card-header {
+    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+    color: white;
+    padding: 16px 22px;
+    font-weight: 700;
+    border: none;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-header h5 {
+    color: white;
+    margin: 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+/* Card body general */
+.card-body {
+    padding: 24px;
+    background: #f8fafb;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.card-body:empty,
+.card-body p:only-child {
+    background: linear-gradient(135deg, #f5f8fc 0%, #f9fbfd 100%);
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+}
+
+.card-body p:only-child {
+    color: #8b99a6;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+/* Quick Action Buttons */
+.btn-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn-group .btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+}
+
+.btn-outline-primary {
+    color: #4A90E2;
+    border-color: #4A90E2;
+    background: white;
+}
+
+.btn-outline-primary:hover {
+    background-color: #4A90E2;
+    color: white;
+    box-shadow: 0 8px 16px rgba(74, 144, 226, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: #198754;
+    border-color: #198754;
+    color: white;
+    font-weight: 700;
+}
+
+.btn-success:hover {
+    background-color: #146c43;
+    border-color: #146c43;
+    box-shadow: 0 8px 16px rgba(25, 135, 84, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-info {
+    background-color: #0dcaf0;
+    border-color: #0dcaf0;
+    color: #333;
+    font-weight: 700;
+}
+
+.btn-info:hover {
+    background-color: #0aa2c0;
+    border-color: #0aa2c0;
+    color: white;
+    box-shadow: 0 8px 16px rgba(13, 202, 240, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Action buttons container */
+.d-flex.justify-content-between {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-group {
+        width: 100%;
+    }
+    
+    .btn-group .btn {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+/* Dashboard Header */
+h1 {
+    color: #2c3e50;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -0.5px;
+}
+
+h1 i {
+    margin-right: 12px;
+    color: #4A90E2;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%) !important;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.text-muted {
+    color: #8b99a6 !important;
+    font-size: 14px;
+    font-weight: 500;
+}

@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'button.edit_card'|trans }} - FOOT Store{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="{{ path('app_credit_cards_index') }}" class="btn btn-outline-secondary mb-3">
+                <i class="fas fa-arrow-left"></i> {{ 'button.back'|trans }}
+            </a>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="mb-4">
+                        <i class="fas fa-credit-card"></i> {{ 'button.edit_card'|trans }}
+                    </h2>
+
+                    <form method="POST" novalidate>
+                        <div class="mb-4">
+                            <label for="cardNumber" class="form-label">{{ 'credit_card.card_number'|trans }} ({{ 'form.non_editable'|trans|default('non modifiable') }})</label>
+                            <input type="text" class="form-control form-control-lg" id="cardNumber" 
+                                   value="•••• •••• •••• {{ card.cardNumber|slice(-4) }}" disabled>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="cardholderName" class="form-label">{{ 'credit_card.cardholder'|trans }}</label>
+                            <input type="text" class="form-control form-control-lg" id="cardholderName" name="cardholderName" 
+                                   value="{{ card.cardholderName }}" placeholder="JOHN DOE" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="expiryMonth" class="form-label">{{ 'form.expiry_month'|trans|default('Mois d\'expiration') }}</label>
+                                <select class="form-select form-select-lg" id="expiryMonth" name="expiryMonth" required>
+                                    {% for month in 1..12 %}
+                                        <option value="{{ '%02d'|format(month) }}" 
+                                                {% if card.expiryMonth == '%02d'|format(month) %}selected{% endif %}>
+                                            {{ '%02d'|format(month) }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label for="expiryYear" class="form-label">{{ 'form.expiry_year'|trans|default('Année d\'expiration') }}</label>
+                                <select class="form-select form-select-lg" id="expiryYear" name="expiryYear" required>
+                                    {% set currentYear = "now"|date('Y') %}
+                                    {% for year in range(currentYear, currentYear|int + 20) %}
+                                        <option value="{{ year }}" {% if card.expiryYear == year %}selected{% endif %}>
+                                            {{ year }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="isDefault" name="isDefault" value="1"
+                                   {% if card.isDefault %}checked{% endif %}>
+                            <label class="form-check-label" for="isDefault">
+                                {{ 'button.set_default'|trans }}
+                            </label>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-check"></i> {{ 'button.save_changes'|trans }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

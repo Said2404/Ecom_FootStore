@@ -1,0 +1,145 @@
+<div {{ attributes }}>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-5">
+            <h2 class="mb-4">
+                <i class="fas fa-credit-card"></i> {{ 'credit_card.add_new_card'|trans }}
+            </h2>
+
+            <!-- Formulaire simple POST -->
+            <form method="POST" action="{{ path('app_credit_cards_add') }}" novalidate>
+                <!-- Cardholder Name -->
+                <div class="mb-4">
+                    <label for="cardholderName" class="form-label">{{ 'credit_card.cardholder'|trans }}</label>
+                    <input 
+                        type="text" 
+                        id="cardholderName" 
+                        name="cardholderName"
+                        class="form-control"
+                        value="{{ formData.cardholderName|default('') }}"
+                        placeholder="John Doe"
+                        required>
+                </div>
+
+                <!-- Card Number -->
+                <div class="mb-4">
+                    <label for="cardNumber" class="form-label">{{ 'credit_card.card_number'|trans }}</label>
+                    <input 
+                        type="text" 
+                        id="cardNumber" 
+                        name="cardNumber"
+                        class="form-control"
+                        value="{{ formData.cardNumber|default('') }}"
+                        placeholder="1234 5678 9012 3456" 
+                        maxlength="19"
+                        required>
+                </div>
+
+                <!-- Expiry Date -->
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label for="expiryMonth" class="form-label">{{ 'credit_card.expiry'|trans }} (MM)</label>
+                        <input 
+                            type="number" 
+                            id="expiryMonth" 
+                            name="expiryMonth"
+                            class="form-control"
+                            value="{{ formData.expiryMonth|default('') }}"
+                            min="1" 
+                            max="12" 
+                            placeholder="12"
+                            required>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label for="expiryYear" class="form-label">{{ 'credit_card.expiry'|trans }} (YY)</label>
+                        <input 
+                            type="number" 
+                            id="expiryYear" 
+                            name="expiryYear"
+                            class="form-control"
+                            value="{{ formData.expiryYear|default('') }}"
+                            min="24" 
+                            max="45"
+                            placeholder="25"
+                            required>
+                    </div>
+                </div>
+
+                <!-- CVV -->
+                <div class="mb-4">
+                    <label for="cvv" class="form-label">{{ 'credit_card.cvv'|trans }}</label>
+                    <input 
+                        type="text" 
+                        id="cvv" 
+                        name="cvv"
+                        class="form-control"
+                        value="{{ formData.cvv|default('') }}"
+                        maxlength="3" 
+                        placeholder="123"
+                        required>
+                </div>
+
+                <!-- Boutons -->
+                <div class="d-flex gap-2">
+                    <button 
+                        type="button" 
+                        class="btn btn-outline-secondary flex-grow-1"
+                        onclick="validateForm()">
+                        <i class="fas fa-check-circle"></i> {{ 'button.validate'|trans|default('Valider') }}
+                    </button>
+                    <button 
+                        type="submit"
+                        class="btn btn-primary flex-grow-1"
+                        id="submitBtn">
+                        <i class="fas fa-save"></i> {{ 'button.add_card'|trans|default('Ajouter la carte') }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function validateForm() {
+    const cardholderName = document.getElementById('cardholderName').value.trim();
+    const cardNumber = document.getElementById('cardNumber').value.trim().replace(/\s/g, '');
+    const expiryMonth = parseInt(document.getElementById('expiryMonth').value);
+    const expiryYear = parseInt(document.getElementById('expiryYear').value);
+    const cvv = document.getElementById('cvv').value.trim();
+
+    let isValid = true;
+    let message = '';
+
+    if (!cardholderName) {
+        message += '✗ Le nom du titulaire est requis\n';
+        isValid = false;
+    }
+
+    if (!/^\d{13,19}$/.test(cardNumber)) {
+        message += '✗ Numéro de carte invalide (13-19 chiffres)\n';
+        isValid = false;
+    }
+
+    if (!expiryMonth || expiryMonth < 1 || expiryMonth > 12) {
+        message += '✗ Mois d\'expiration invalide (01-12)\n';
+        isValid = false;
+    }
+
+    if (!expiryYear || expiryYear < 24 || expiryYear > 45) {
+        message += '✗ Année d\'expiration invalide\n';
+        isValid = false;
+    }
+
+    if (!/^\d{3}$/.test(cvv)) {
+        message += '✗ CVV invalide (3 chiffres)\n';
+        isValid = false;
+    }
+
+    if (isValid) {
+        alert('✅ Formulaire valide ! Cliquez sur "Ajouter la carte" pour confirmer.');
+        document.getElementById('submitBtn').disabled = false;
+    } else {
+        alert('❌ Erreurs détectées :\n\n' + message);
+        document.getElementById('submitBtn').disabled = true;
+    }
+}
+</script>

@@ -1,0 +1,63 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'navigation.edit_info'|trans }} - FOOT STORE{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'breadcrumb.home'|trans }}</a></li>
+            <li class="breadcrumb-item active">{{ 'profile.title'|trans }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Sidebar Menu -->
+        <div class="col-md-3">
+            {% set current_page = 'edit' %}
+            {% include 'components/profile_sidebar.html.twig' %}
+        </div>
+
+        <!-- Edit Form -->
+        <div class="col-md-9">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-edit"></i> {{ 'navigation.edit_info'|trans }}</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="firstName" class="form-label">{{ 'form.first_name'|trans }} *</label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" 
+                                   value="{{ user.firstName }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="lastName" class="form-label">{{ 'form.last_name'|trans }} *</label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" 
+                                   value="{{ user.lastName }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">{{ 'form.email'|trans }} *</label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                   value="{{ user.email }}" required>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                                <i class="fas fa-save"></i> {{ 'button.save_changes'|trans }}
+                            </button>
+                            <a href="{{ path('app_profile') }}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times"></i> {{ 'button.cancel'|trans }}
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

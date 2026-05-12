@@ -1,0 +1,165 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ 'cart.title'|trans }} - FOOT STORE{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('cart') }}
+{% endblock %}
+
+{% block body %}
+<div style="background: #f8f9fa; min-height: calc(100vh - 100px); padding: 20px;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+        <!-- Breadcrumb -->
+        <nav style="margin-bottom: 30px;">
+            <ol style="list-style: none; padding: 15px 20px; margin: 0; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); display: flex; gap: 8px;">
+                <li><a href="{{ path('app_home') }}" style="color: #4A90E2; text-decoration: none;">{{ 'breadcrumb.home'|trans }}</a></li>
+                <li style="color: #ccc;"> / </li>
+                <li style="color: #6c757d;">{{ 'cart.title'|trans }}</li>
+            </ol>
+        </nav>
+
+        {% if cart|length > 0 %}
+            <div style="display: grid; grid-template-columns: 1fr 320px; gap: 30px; align-items: start;">
+                <!-- MAIN CART SECTION -->
+                <div class="cart-page">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 30px;">
+                        <i class="fas fa-shopping-cart" style="color: #4A90E2; font-size: 32px;"></i>
+                        <h1 style="margin: 0; color: #2c3e50; font-weight: 700; font-size: 28px;">{{ 'cart.title'|trans }}</h1>
+                    </div>
+
+                    <!-- CART ITEMS -->
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        {% for productId, item in cart %}
+                            <div class="cart-item">
+                                <!-- IMAGE -->
+                                <div class="cart-item__image" style="width: 110px; height: 110px; border-radius: 6px; overflow: hidden; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); display: flex; align-items: center; justify-content: center;">
+                                    {% if item.product.images|length > 0 %}
+                                        <img src="{{ item.product.images[0].url }}" alt="{{ item.product|localizedName }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                    {% else %}
+                                        <i class="fas fa-image" style="font-size: 2rem; color: #ccc;"></i>
+                                    {% endif %}
+                                </div>
+
+                                <!-- DETAILS -->
+                                <div class="cart-item__info">
+                                    <h5 class="cart-item__title" style="margin: 0; font-size: 1.1rem; color: #2c3e50;">
+                                        <a href="{{ path('app_product_detail', {id: item.product.id}) }}" style="color: #4A90E2; text-decoration: none;">
+                                            {{ item.product|localizedName }}
+                                        </a>
+                                    </h5>
+                                    <p class="cart-item__meta" style="margin: 0;"><strong>{{ 'product.category'|trans }}:</strong> {{ translate_category(item.product.category.name) }}</p>
+                                    {% if item.size %}
+                                        <p class="cart-item__meta" style="margin: 0;"><strong>{{ 'product.size'|trans }}:</strong> {{ item.size }}</p>
+                                    {% endif %}
+                                </div>
+
+                                <!-- ACTIONS -->
+                                <div class="cart-item__actions">
+                                    <form method="POST" action="{{ path('app_cart_update', {cartKey: productId}) }}" style="display: flex; gap: 4px; border: 1px solid #e9ecef; border-radius: 5px; padding: 4px; background: #f8f9fa;">
+                                        <button type="submit" name="decrease" style="background: white; border: 1px solid #ddd; color: #4A90E2; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-weight: 600; transition: all 0.2s ease; height: 28px; display: flex; align-items: center; justify-content: center; min-width: 28px;" onclick="this.form.quantity.value = Math.max(1, parseInt(this.form.quantity.value) - 1)">
+                                            <i class="fas fa-minus" style="font-size: 0.85rem;"></i>
+                                        </button>
+                                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width: 40px; border: none; text-align: center; background: transparent; font-weight: 600; color: #2c3e50; font-size: 0.9rem;" readonly>
+                                        <button type="submit" name="increase" style="background: white; border: 1px solid #ddd; color: #4A90E2; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-weight: 600; transition: all 0.2s ease; height: 28px; display: flex; align-items: center; justify-content: center; min-width: 28px;" onclick="this.form.quantity.value = parseInt(this.form.quantity.value) + 1">
+                                            <i class="fas fa-plus" style="font-size: 0.85rem;"></i>
+                                        </button>
+                                    </form>
+
+                                    <form method="POST" action="{{ path('app_cart_remove', {cartKey: productId}) }}" style="display: inline;">
+                                        <button type="submit" class="cart-remove-btn" onclick="return confirm('{{ 'cart.confirm_remove'|trans }}');">
+                                            <i class="fas fa-trash" style="font-size: 0.7rem;"></i> {{ 'cart.remove'|trans }}
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div style="display: flex; gap: 12px; margin-top: 25px;">
+                        <a href="{{ path('app_catalog') }}" style="flex: 1; background: white; border: 2px solid #4A90E2; color: #4A90E2; padding: 13px 20px; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-weight: 600; font-size: 1rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-arrow-left"></i> {{ 'cart.continue_shopping'|trans }}
+                        </a>
+                        <form method="POST" action="{{ path('app_cart_clear') }}" style="flex: 1;">
+                            <button type="submit" style="width: 100%; background: white; border: 2px solid #dc3545; color: #dc3545; padding: 13px 20px; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-weight: 600; font-size: 1rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                <i class="fas fa-trash-alt"></i> {{ 'admin.cancel'|trans }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SIDEBAR -->
+                <div style="position: sticky; top: 100px; height: fit-content;">
+                    <div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                        <!-- HEADER -->
+                        <div style="background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%); color: white; padding: 18px 20px; font-weight: 700; border: none;">
+                            <h5 style="margin: 0; font-size: 16px;">{{ 'cart.title'|trans }}</h5>
+                        </div>
+
+                        <!-- BODY -->
+                        <div style="padding: 20px;">
+                            <!-- ITEMS -->
+                            <div style="margin-bottom: 18px;">
+                                <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #4a5568; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e9ecef;">{{ 'order.items'|trans }}:</div>
+                                {% for productId, item in cart %}
+                                    <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e9ecef;">
+                                        <div style="font-weight: 700; color: #1f2937; font-size: 1.05rem; word-break: break-word;">{{ item.product|localizedName }}</div>
+                                        {% if item.size %}
+                                            <div style="font-size: 0.95rem; color: #4A90E2; font-weight: 600;">{{ 'product.size'|trans }}: {{ item.size }}</div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            <div style="margin: 15px 0; border-top: 1px solid #e9ecef;"></div>
+
+                            <div style="display: flex; justify-content: space-between; margin: 12px 0; font-size: 0.95rem;">
+                                <span>{{ 'cart.quantity'|trans }}:</span>
+                                <strong>{{ cart|length }} {{ 'common.products'|trans }}</strong>
+                            </div>
+
+                            <div style="margin: 15px 0; border-top: 1px solid #e9ecef;"></div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 1.3rem; font-weight: 700; color: #2c3e50; padding: 12px 0; margin-bottom: 15px;">
+                                <span>{{ 'cart.total'|trans }}:</span>
+                                <span style="background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">{{ total|number_format(2, ',', ' ') }} €</span>
+                            </div>
+
+                            <a href="{{ path('app_checkout') }}" style="width: 100%; background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%); color: white; border: none; padding: 14px 20px; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-weight: 700; font-size: 1rem; margin-bottom: 10px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                <i class="fas fa-credit-card"></i> {{ 'cart.checkout'|trans }}
+                            </a>
+
+                            <p style="text-align: center; font-size: 0.85rem; color: #666; margin-bottom: 15px; font-weight: 500;">
+                                <i class="fas fa-lock" style="color: #4A90E2; margin-right: 4px;"></i> {{ 'product.secure_payment'|trans }}
+                            </p>
+
+                            <div style="padding: 12px 14px; font-size: 0.85rem; margin-bottom: 10px; border-radius: 6px; display: flex; align-items: center; gap: 10px; border-left: 4px solid #28a745; background-color: #f0f9f4; color: #1a5a2c; font-weight: 600;">
+                                <i class="fas fa-truck"></i>
+                                <small>{{ 'product.free_shipping'|trans }}</small>
+                            </div>
+
+                            <div style="padding: 12px 14px; font-size: 0.85rem; border-radius: 6px; display: flex; align-items: center; gap: 10px; border-left: 4px solid #17a2b8; background-color: #f0f8fb; color: #0c5460; font-weight: 600;">
+                                <i class="fas fa-undo"></i>
+                                <small>{{ 'product.easy_return'|trans }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- EMPTY CART -->
+            <div style="background: linear-gradient(135deg, #f0f8fb 0%, #e8f4f8 100%); border-left: 5px solid #17a2b8; border-radius: 12px; padding: 50px 40px; text-align: center;">
+                <i class="fas fa-inbox" style="font-size: 4.2rem; color: #4A90E2; margin-bottom: 20px; opacity: 0.9; display: block;"></i>
+                <h4 style="color: #0c5460; margin-bottom: 16px; font-size: 24px; font-weight: 700;">{{ 'cart.empty'|trans }}</h4>
+                <p style="color: #6c757d; font-size: 15px; margin-bottom: 20px; font-weight: 500; line-height: 1.5;">{{ 'cart.continue_shopping'|trans }}</p>
+                <a href="{{ path('app_catalog') }}" style="background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%); color: white; border: none; padding: 13px 34px; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-size: 15px; font-weight: 700; letter-spacing: 0.4px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-arrow-left"></i> {{ 'navigation.catalog'|trans }}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}FOOT STORE{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚽</text></svg>">
+        
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        
+        {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
+        {% endblock %}
+        
+        <!-- Notifications CSS -->
+        <style>
+            /* Flash Messages Styling */
+            .flash-message {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                margin: 0;
+                border-radius: 0;
+                z-index: 9999;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                animation: slideDown 0.3s ease-out;
+                font-weight: 500;
+                padding: 1rem;
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            @keyframes slideDown {
+                from {
+                    transform: translateY(-100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            /* Success Message */
+            .alert-success.flash-message {
+                background-color: #d4edda;
+                border-bottom: 3px solid #28a745;
+                color: #155724;
+            }
+
+            .alert-success.flash-message .btn-close {
+                filter: invert(0.5);
+            }
+
+            /* Error/Danger Message */
+            .alert-danger.flash-message {
+                background-color: #f8d7da;
+                border-bottom: 3px solid #dc3545;
+                color: #721c24;
+            }
+
+            .alert-danger.flash-message .btn-close {
+                filter: invert(0.5);
+            }
+
+            /* Info Message */
+            .alert-info.flash-message {
+                background-color: #d1ecf1;
+                border-bottom: 3px solid #17a2b8;
+                color: #0c5460;
+            }
+
+            .alert-info.flash-message .btn-close {
+                filter: invert(0.5);
+            }
+
+            /* Icon Styling */
+            .flash-message i {
+                font-size: 1.2em;
+                margin-right: 10px;
+            }
+
+            .alert-success.flash-message i {
+                color: #155724;
+            }
+
+            .alert-danger.flash-message i {
+                color: #721c24;
+            }
+
+            .alert-info.flash-message i {
+                color: #0c5460;
+            }
+
+            /* Message Text */
+            .flash-message-text {
+                flex: 1;
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            /* Fade out animation when closing */
+            .flash-message.fade:not(.show) {
+                animation: slideUp 0.3s ease-in forwards;
+            }
+
+            @keyframes slideUp {
+                from {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateY(-100%);
+                    opacity: 0;
+                }
+            }
+        </style>
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+            {{ encore_entry_script_tags('app') }}
+        {% endblock %}
+    </head>
+    <body>
+        {% set current_route = app.request.attributes.get('_route') %}
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold d-inline-flex align-items-center gap-2" href="{{ path('app_home') }}" style="margin-right: 1.5rem; overflow: visible;">
+                    <img src="{{ asset('uploads/FootStore.png') }}" alt="{{ 'app.title'|trans }}" style="width: 140px; height: 38px; object-fit: contain; object-position: left center; display: block; transform: scale(2.1); transform-origin: left center;">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center me-auto" style="margin-left: 2rem;">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_home') }}">{{ 'navigation.home'|trans }}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_catalog') }}">{{ 'navigation.catalog'|trans }}</a>
+                        </li>
+                        <!-- Barre de recherche -->
+                        {% if current_route != 'app_search' %}
+                            <li class="nav-item" style="max-width: 400px; margin: 0 15px; width: 100%; min-width: 0;">
+                                <form class="d-flex" method="GET" action="{{ path('app_search') }}">
+                                    <div class="input-group input-group-search">
+                                        <input type="text" 
+                                               class="form-control search-input" 
+                                               placeholder="{{ 'navigation.search'|trans }}" 
+                                               name="q"
+                                               aria-label="{{ 'navigation.search'|trans }}">
+                                        <button class="btn btn-search" type="submit" aria-label="Search">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <a class="nav-link position-relative d-inline-flex align-items-center gap-2" href="{{ path('app_cart') }}" style="white-space: nowrap; padding-right: 1.5rem;">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>{{ 'navigation.cart'|trans }}</span>
+                                {% if app.request.session.get('cart')|length > 0 %}
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" data-cart-count-target="cartCount">
+                                        {{ app.request.session.get('cart')|length }}
+                                    </span>
+                                {% else %}
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" data-cart-count-target="cartCount" style="display: none;">
+                                        0
+                                    </span>
+                                {% endif %}
+                            </a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav align-items-lg-center ms-lg-auto">
+                        {% if app.user %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-user"></i> {{ app.user.firstName }}
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                    <li><a class="dropdown-item" href="{{ path('app_profile') }}"><i class="fas fa-user"></i> {{ 'navigation.my_account'|trans }}</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ path('app_address_index') }}"><i class="fas fa-map-marker-alt"></i> {{ 'navigation.my_addresses'|trans }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ path('app_credit_cards_index') }}"><i class="fas fa-credit-card"></i> {{ 'navigation.my_cards'|trans }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ path('app_orders_index') }}"><i class="fas fa-shopping-bag"></i> {{ 'navigation.my_orders'|trans }}</a></li>
+                                    {% if is_granted('ROLE_ADMIN') %}
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="{{ path('admin_dashboard') }}"><i class="fas fa-chart-line"></i> {{ 'navigation.dashboard'|trans }}</a></li>
+                                    {% endif %}
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ path('app_logout') }}"><i class="fas fa-sign-out-alt"></i> {{ 'navigation.logout'|trans }}</a></li>
+                                </ul>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_login') }}">{{ 'navigation.login'|trans }}</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_register') }}">{{ 'navigation.register'|trans }}</a>
+                            </li>
+                        {% endif %}
+                        <!-- Language Switcher -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-globe"></i> 
+                                {% if app.request.locale == 'fr' %}FR{% else %}EN{% endif %}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                                <li><a class="dropdown-item {% if app.request.locale == 'fr' %}active{% endif %}" href="{{ path('app_set_language', {'locale': 'fr'}) }}">🇫🇷 Français</a></li>
+                                <li><a class="dropdown-item {% if app.request.locale == 'en' %}active{% endif %}" href="{{ path('app_set_language', {'locale': 'en'}) }}">🇬🇧 English</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Flash Messages -->
+        <div id="flashMessagesContainer"></div>
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label == 'success' ? 'success' : (label == 'info' ? 'info' : 'danger') }} alert-dismissible flash-message show" role="alert">
+                    <div style="display: flex; align-items: center; width: 100%;">
+                        <i class="fas {{ label == 'success' ? 'fa-check-circle' : (label == 'info' ? 'fa-info-circle' : 'fa-exclamation-circle') }} me-2"></i>
+                        <span class="flash-message-text">{{ message|trans }}</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+                <script>
+                    (function() {
+                        // Auto-hide message after 2 seconds
+                        const alertElement = document.querySelector('.alert.flash-message.show');
+                        if (alertElement) {
+                            setTimeout(function() {
+                                // Remove the 'show' class to trigger fade animation
+                                alertElement.classList.remove('show');
+                                // After animation, remove from DOM
+                                setTimeout(function() {
+                                    alertElement.remove();
+                                }, 300);
+                            }, 2000);
+                        }
+                    })();
+                </script>
+            {% endfor %}
+        {% endfor %}
+
+        <!-- Main Content -->
+        {% block body %}{% endblock %}
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white mt-5 py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6 class="text-warning">{{ 'app.title'|trans }}</h6>
+                        <p>{{ 'footer.copyright'|trans }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-warning">{{ 'footer.contact'|trans }}</h6>
+                        <p>contact@footstore.local<br>+33 1 23 45 67 89</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-warning">Légal</h6>
+                        <p>
+                            <a href="#" class="text-white-50">{{ 'footer.legal'|trans }}</a><br>
+                            <a href="#" class="text-white-50">{{ 'footer.privacy'|trans }}</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
